@@ -1,0 +1,62 @@
+[
+  {
+    "id": "sage",
+    "thumbnail": "sage.webp",
+    "full": "sage-full.webp"
+  },
+  {
+    "id": "stedge",
+    "thumbnail": "stedge.webp",
+    "full": "stedge-full.webp"
+  },
+  {
+    "id": "coprojnet",
+    "thumbnail": "coprojnet.webp",
+    "full": "coprojnet-full.webp"
+  },
+  {
+    "id": "clb",
+    "thumbnail": "clb.webp",
+    "full": "clb-full.webp"
+  },
+  {
+    "id": "rlb_icpp",
+    "thumbnail": "rlb_icpp.webp",
+    "full": "rlb_icpp-full.webp"
+  },
+  {
+    "id": "rlb_ton",
+    "thumbnail": "rlb_ton.webp",
+    "full": "rlb_ton-full.webp"
+  },
+  {
+    "id": "talb_iwqos",
+    "thumbnail": "talb_iwqos.webp",
+    "full": "talb_iwqos-full.webp"
+  },
+  {
+    "id": "talb_ton",
+    "thumbnail": "talb_ton.webp",
+    "full": "talb_ton-full.webp"
+  },
+  {
+    "id": "quietpath",
+    "thumbnail": "quietpath.webp",
+    "full": "quietpath-full.webp"
+  },
+  {
+    "id": "iterapred",
+    "thumbnail": "iterapred.webp",
+    "full": "iterapred-full.webp"
+  },
+  {
+    "id": "stepstagger",
+    "thumbnail": "stepstagger.webp",
+    "full": "stepstagger-full.webp"
+  },
+  {
+    "id": "colb",
+    "thumbnail": "colb.webp",
+    "full": "colb-full.webp"
+  }
+]

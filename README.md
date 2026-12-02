@@ -1,0 +1,20 @@
+# Yi He (何熠) — Academic Website
+
+Source and static build for my academic website:
+
+- **English:** https://yihe-csu.github.io/
+- **中文版:** https://yihe-csu.github.io/zh.html
+
+## Structure
+
+- `index.html` / `zh.html` — Built bilingual static pages (English & Chinese).
+- `data/papers.json` & `data/figures.json` — Publication metadata and figure manifest.
+- `source/profile-template.html` & `source/page-shell.html` — Shared editorial Swiss-grid layout and HTML shell.
+- `assets/` — Optimized WebP portrait and paper figures.
+- `scripts/build_profile.py` — Zero-dependency Python build script.
+
+## Rebuild locally
+
+```bash
+python scripts/build_profile.py
+```

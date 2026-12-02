@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Yi He (何熠) — Ph.D. student at Central South University. Research in interpretable spatial transcriptomics, datacenter networks for distributed training, and open-source AI developer tools.">
+  <meta name="author" content="Yi He">
+  <link rel="canonical" href="https://yihe-csu.github.io/">
+  <link rel="alternate" hreflang="en" href="https://yihe-csu.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://yihe-csu.github.io/zh.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232549bf'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23f7f6f2' letter-spacing='-1'%3EYH%3C/text%3E%3C/svg%3E">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yi He (何熠) | Academic Profile">
+  <meta property="og:description" content="Ph.D. student at Central South University — interpretable spatial transcriptomics (SAGE, stEDGE, NicheMap), datacenter networks (RLB, TaLB, CLB, CoLB), and Windows AI HUDs.">
+  <meta property="og:url" content="https://yihe-csu.github.io/">
+  <meta property="og:image" content="https://yihe-csu.github.io/assets/stedge.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Yi He (何熠) | Academic Profile">
+  <meta name="twitter:description" content="Spatial transcriptomics, datacenter networks for distributed training, and research software.">
+  <title>Yi He | Academic Profile</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yi He",
+    "alternateName": "何熠",
+    "jobTitle": "Ph.D. student",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Central South University"
+    },
+    "email": "mailto:yihe_csu@csu.edu.cn",
+    "url": "https://yihe-csu.github.io/",
+    "sameAs": [
+      "https://github.com/yihe-csu",
+      "https://orcid.org/0009-0005-7430-428X"
+    ],
+    "knowsAbout": [
+      "Spatial Transcriptomics",
+      "Computational Biology",
+      "Datacenter Networks",
+      "RDMA Load Balancing",
+      "Distributed Training"
+    ]
+  }
+  </script>
+  <style>html{color-scheme:light dark;scroll-behavior:smooth}body{margin:0;background:light-dark(#f7f6f2,#10151b)}</style>
+</head>
+<body>
+<div id="yihe-academic-preview" data-theme="auto" aria-label="Yi He academic profile preview">
+  <style>
+    #yihe-academic-preview{
+      color-scheme:light dark;
+      --yp-page:light-dark(#f6f5f0,#0e1218);
+      --yp-surface:light-dark(#ffffff,#151b24);
+      --yp-surface-subtle:light-dark(#efede6,#131922);
+      --yp-ink:light-dark(#141c27,#e8edf4);
+      --yp-secondary:light-dark(#566270,#98a6b8);
+      --yp-line:light-dark(#dcdad2,#25303f);
+      --yp-line-strong:light-dark(#141c27,#d6e0ec);
+      --yp-accent:light-dark(#1f44b8,#8ca6ff);
+      --yp-accent-soft:light-dark(#eaeffc,#1d2945);
+      --yp-green:light-dark(#1d6b4e,#6ee7b7);
+      --yp-review:light-dark(#8c5519,#f3c27e);
+      --yp-figure:#ffffff;
+      --yp-gap:34px;
+      --yp-serif:Georgia,"Times New Roman",serif;
+      --yp-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      --yp-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      background:var(--yp-page);
+      color:var(--yp-ink);
+      font-family:var(--yp-sans);
+      font-size:15px;
+      line-height:1.65;
+      max-width:100%;
+      overflow-wrap:break-word;
+      position:relative;
+    }
+    #yihe-academic-preview[data-theme="light"]{color-scheme:light}
+    #yihe-academic-preview[data-theme="dark"]{color-scheme:dark}
+    #yihe-academic-preview *{box-sizing:border-box}
+    #yihe-academic-preview [hidden]{display:none!important}
+    #yihe-academic-preview h1,#yihe-academic-preview h2,#yihe-academic-preview h3,#yihe-academic-preview p,#yihe-academic-preview figure{margin:0}
+    #yihe-academic-preview button,#yihe-academic-preview a{-webkit-tap-highlight-color:transparent}
+    #yihe-academic-preview a{color:var(--yp-accent);text-decoration:none;text-underline-offset:4px}
+    #yihe-academic-preview a:hover{text-decoration:underline}
+    #yihe-academic-preview a:focus-visible,#yihe-academic-preview button:focus-visible,#yihe-academic-preview summary:focus-visible{outline:2px solid var(--yp-accent);outline-offset:3px}
+
+    #yihe-academic-preview .yp-stage{max-width:980px;margin:auto;padding:24px 42px 44px}
+
+    /* Masthead top bar */
+    #yihe-academic-preview .yp-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-wordmark{font-family:var(--yp-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--yp-secondary);display:flex;align-items:center;gap:10px}
+    #yihe-academic-preview .yp-mark{background:var(--yp-ink);width:7px;height:7px;display:inline-block}
+    #yihe-academic-preview .yp-top-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    #yihe-academic-preview .yp-lang-switch{display:flex;gap:2px;border:1px solid var(--yp-line);border-radius:3px;padding:2px;background:var(--yp-page)}
+    #yihe-academic-preview .yp-lang-switch a,#yihe-academic-preview .yp-lang-switch span{font-family:var(--yp-mono);font-size:10.5px;line-height:1.4;padding:4px 9px;border-radius:2px;text-decoration:none;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-lang-switch a:hover{color:var(--yp-ink);text-decoration:none}
+    #yihe-academic-preview .yp-lang-switch .is-current{background:var(--yp-ink);color:var(--yp-page);font-weight:600}
+    #yihe-academic-preview .yp-appearance{display:flex;gap:2px;border:1px solid var(--yp-line);border-radius:3px;padding:2px;background:var(--yp-page)}
+    #yihe-academic-preview .yp-appearance button{font-family:var(--yp-mono);font-size:10.5px;line-height:1.4;padding:4px 9px;border:0;border-radius:2px;background:transparent;color:var(--yp-secondary);cursor:pointer}
+    #yihe-academic-preview .yp-appearance button[aria-pressed="true"]{background:var(--yp-ink);color:var(--yp-page)}
+    #yihe-academic-preview[data-lang="zh"] .yp-name{font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif;font-size:54px;letter-spacing:.02em}
+    #yihe-academic-preview[data-lang="zh"] .yp-name .yp-en-sub{font-family:var(--yp-serif);font-size:24px;letter-spacing:-.02em;color:var(--yp-secondary);margin-left:16px;font-weight:400}
+    #yihe-academic-preview[data-lang="zh"] .yp-section h2{font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif;font-size:28px;letter-spacing:0}
+    #yihe-academic-preview[data-lang="zh"] .yp-contact h2{font-family:"Songti SC","Noto Serif SC","STSong",Georgia,serif;font-size:26px}
+
+    /* Editorial Hero */
+    #yihe-academic-preview .yp-hero{padding:42px 0 38px;display:grid;grid-template-columns:minmax(0,1.65fr) 232px;column-gap:48px;align-items:start}
+    #yihe-academic-preview .yp-eyebrow{font-family:var(--yp-mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--yp-accent)}
+    #yihe-academic-preview .yp-name{font-family:var(--yp-serif);font-size:62px;font-weight:400;letter-spacing:-.04em;line-height:1.06;margin:10px 0 12px;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-cn{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:22px;letter-spacing:.1em;color:var(--yp-secondary);margin-left:16px;vertical-align:baseline;font-weight:400}
+    #yihe-academic-preview .yp-role{font-size:13.5px;color:var(--yp-secondary);margin-bottom:18px;letter-spacing:.01em}
+    #yihe-academic-preview .yp-bio{font-size:15px;line-height:1.82;max-width:56ch;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-bio strong{font-weight:600}
+    #yihe-academic-preview .yp-socials{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--yp-line);font-size:12.5px;font-weight:500}
+    #yihe-academic-preview .yp-socials a,#yihe-academic-preview .yp-socials .yp-copy-btn{color:var(--yp-ink);text-decoration:none;border-bottom:1px solid var(--yp-line);padding-bottom:2px;transition:color .15s,border-color .15s}
+    #yihe-academic-preview .yp-socials a:hover,#yihe-academic-preview .yp-socials .yp-copy-btn:hover{color:var(--yp-accent);border-bottom-color:var(--yp-accent);text-decoration:none}
+    #yihe-academic-preview .yp-socials .yp-link-primary{color:var(--yp-accent);border-bottom-color:var(--yp-accent);font-weight:600}
+
+    /* Portrait & Research Index */
+    #yihe-academic-preview .yp-hero-side{display:flex;flex-direction:column;gap:20px}
+    #yihe-academic-preview .yp-portrait-frame{width:232px;aspect-ratio:1/1;overflow:hidden;border-radius:4px;border:1px solid var(--yp-line);background:var(--yp-surface);box-shadow:0 10px 24px rgba(20,28,39,.07)}
+    #yihe-academic-preview .yp-portrait{display:block;width:100%;height:100%;object-fit:cover}
+    #yihe-academic-preview .yp-research-index{display:grid;gap:12px;padding-top:14px;border-top:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-track-item{display:grid;gap:2px}
+    #yihe-academic-preview .yp-track-item .yp-track-kicker{font-family:var(--yp-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-index-title{font-family:var(--yp-serif);font-size:14.5px;line-height:1.35;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-index-desc{font-size:11.5px;line-height:1.5;color:var(--yp-secondary)}
+
+    /* Sticky Editorial Nav */
+    #yihe-academic-preview .yp-nav{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 28px;padding:14px 0;border-top:2px solid var(--yp-line-strong);border-bottom:1px solid var(--yp-line);font-size:12.5px;background:color-mix(in srgb,var(--yp-page) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+    #yihe-academic-preview .yp-nav a{color:var(--yp-secondary);text-decoration:none;transition:color .15s}
+    #yihe-academic-preview .yp-nav a:hover{color:var(--yp-ink);text-decoration:none}
+    #yihe-academic-preview .yp-nav a.is-active{color:var(--yp-ink);font-weight:600}
+    #yihe-academic-preview .yp-nav span{font-family:var(--yp-mono);font-size:10.5px;color:var(--yp-accent);margin-right:7px}
+
+    /* Recent Updates (Flat Editorial Strip) */
+    #yihe-academic-preview .yp-news{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--yp-line);align-items:baseline}
+    #yihe-academic-preview .yp-news-head{font-family:var(--yp-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-news-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    #yihe-academic-preview .yp-news-list li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;font-size:13px;line-height:1.65;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-news-date{font-family:var(--yp-mono);font-variant-numeric:tabular-nums;font-size:11.5px;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-news-list strong{color:var(--yp-ink);font-weight:600}
+
+    /* Editorial Filter Tabs */
+    #yihe-academic-preview .yp-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:22px;padding:20px 0 0;border-bottom:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-filter-btn{appearance:none;background:transparent;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--yp-secondary);font-family:var(--yp-sans);font-size:12.5px;font-weight:500;padding:0 0 11px;cursor:pointer;transition:color .15s,border-color .15s}
+    #yihe-academic-preview .yp-filter-btn:hover{color:var(--yp-ink)}
+    #yihe-academic-preview .yp-filter-btn[aria-pressed="true"]{color:var(--yp-ink);border-bottom-color:var(--yp-accent);font-weight:600}
+
+    /* Sections */
+    #yihe-academic-preview .yp-section{padding-top:46px;scroll-margin-top:58px}
+    #yihe-academic-preview .yp-section-head{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:baseline;margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-section-number{font-family:var(--yp-mono);font-size:13px;color:var(--yp-accent);letter-spacing:.04em}
+    #yihe-academic-preview .yp-section h2{font-family:var(--yp-serif);font-weight:400;font-size:30px;letter-spacing:-.025em;line-height:1.22}
+    #yihe-academic-preview .yp-section-note{font-size:13px;color:var(--yp-secondary);margin-top:8px;line-height:1.7}
+
+    /* Publications: Flat Editorial Index */
+    #yihe-academic-preview .yp-subgroup{padding:28px 0 10px;display:flex;align-items:center;gap:14px;font-family:var(--yp-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-subgroup::after{content:"";height:1px;background:var(--yp-line);flex:1}
+    #yihe-academic-preview .yp-subgroup-wrap:first-child .yp-subgroup{padding-top:4px}
+
+    #yihe-academic-preview .yp-paper{padding:var(--yp-gap) 0;border-bottom:1px solid var(--yp-line);scroll-margin-top:68px}
+    #yihe-academic-preview .yp-paper:first-child{padding-top:16px}
+    #yihe-academic-preview .yp-paper-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+    #yihe-academic-preview .yp-method{font-family:var(--yp-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--yp-accent)}
+    #yihe-academic-preview .yp-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--yp-mono);font-size:11px;letter-spacing:.02em;color:var(--yp-secondary);background:transparent;padding:0}
+    #yihe-academic-preview .yp-status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--yp-accent);display:inline-block}
+    #yihe-academic-preview .yp-status.published,#yihe-academic-preview .yp-status.accepted{color:var(--yp-green)}
+    #yihe-academic-preview .yp-status.published::before,#yihe-academic-preview .yp-status.accepted::before{background:var(--yp-green)}
+    #yihe-academic-preview .yp-status.review{color:var(--yp-review)}
+    #yihe-academic-preview .yp-status.review::before{background:var(--yp-review)}
+
+    #yihe-academic-preview .yp-paper h3{font-family:var(--yp-serif);font-size:20px;font-weight:400;line-height:1.45;letter-spacing:-.01em;max-width:860px;margin-bottom:8px}
+    #yihe-academic-preview .yp-paper h3 a{color:var(--yp-ink);text-decoration:none}
+    #yihe-academic-preview .yp-paper h3 a:hover{color:var(--yp-accent);text-decoration:underline}
+    #yihe-academic-preview .yp-authors{font-size:12.5px;color:var(--yp-secondary);line-height:1.75;margin-bottom:3px}
+    #yihe-academic-preview .yp-authors strong{font-weight:600;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-venue{font-size:12.5px;color:var(--yp-secondary);line-height:1.7}
+    #yihe-academic-preview .yp-venue em{font-style:italic;color:var(--yp-ink);font-family:var(--yp-serif);font-size:13.5px}
+
+    #yihe-academic-preview .yp-paper-body{margin-top:20px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1.24fr);gap:32px;align-items:start}
+    #yihe-academic-preview .yp-figure-button{display:block;width:100%;padding:14px;border:1px solid var(--yp-line);background:var(--yp-figure);border-radius:3px;position:relative;overflow:hidden;cursor:pointer;transition:border-color .18s}
+    #yihe-academic-preview .yp-figure-button img{display:block;width:100%;height:190px;object-fit:contain}
+    #yihe-academic-preview .yp-paper[data-track="spatial_omics"] .yp-figure-button img{height:236px}
+    #yihe-academic-preview .yp-figure-button .yp-expand{position:absolute;bottom:8px;right:8px;font-family:var(--yp-mono);font-size:10px;background:rgba(255,255,255,.94);color:#141c27;padding:3px 7px;border-radius:2px;border:1px solid #dcdad2;opacity:.72;transition:opacity .15s,color .15s,border-color .15s}
+    #yihe-academic-preview .yp-figure-button:hover{border-color:var(--yp-ink)}
+    #yihe-academic-preview .yp-figure-button:hover .yp-expand{opacity:1;color:#1f44b8;border-color:#1f44b8}
+    #yihe-academic-preview figcaption{font-size:11.5px;line-height:1.6;color:var(--yp-secondary);margin-top:8px}
+
+    #yihe-academic-preview .yp-summary{font-size:14.5px;line-height:1.82;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-topicline{font-family:var(--yp-mono);font-size:11px;line-height:1.8;color:var(--yp-secondary);margin-top:12px}
+    #yihe-academic-preview .yp-paper-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;font-weight:550}
+    #yihe-academic-preview .yp-paper-links a,#yihe-academic-preview .yp-paper-links button{appearance:none;background:transparent;border:0;border-bottom:1px solid var(--yp-line);padding:0 0 2px;color:var(--yp-ink);font:inherit;cursor:pointer;text-decoration:none;transition:color .15s,border-color .15s}
+    #yihe-academic-preview .yp-paper-links a:hover,#yihe-academic-preview .yp-paper-links button:hover{color:var(--yp-accent);border-bottom-color:var(--yp-accent);text-decoration:none}
+    #yihe-academic-preview .yp-relation{font-size:11.5px;line-height:1.7;color:var(--yp-secondary);margin-top:14px}
+
+    /* 03 Research Software: Swiss Directory Rows */
+    #yihe-academic-preview .yp-software-list{border-top:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-software-row{display:grid;grid-template-columns:156px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:20px 8px;border-bottom:1px solid var(--yp-line);transition:background-color .15s}
+    #yihe-academic-preview .yp-software-row:hover{background:var(--yp-surface-subtle)}
+    #yihe-academic-preview .yp-software-name{font-family:var(--yp-serif);font-size:21px;font-weight:400;color:var(--yp-ink);text-decoration:none}
+    #yihe-academic-preview .yp-software-name:hover{color:var(--yp-accent);text-decoration:underline}
+    #yihe-academic-preview .yp-software-main{display:grid;gap:4px}
+    #yihe-academic-preview .yp-software-desc{font-size:13.5px;line-height:1.65;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-stack-tag{font-family:var(--yp-mono);font-size:11px;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-software-links{display:flex;gap:16px;font-size:12px;font-weight:550;white-space:nowrap}
+    #yihe-academic-preview .yp-software-links a{color:var(--yp-ink);border-bottom:1px solid var(--yp-line);padding-bottom:2px;text-decoration:none}
+    #yihe-academic-preview .yp-software-links a:hover{color:var(--yp-accent);border-bottom-color:var(--yp-accent)}
+
+    /* 04 AI Developer Tools: Swiss 1px Hairline Grid */
+    #yihe-academic-preview .yp-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--yp-line);border:1px solid var(--yp-line)}
+    #yihe-academic-preview .yp-tool{background:var(--yp-page);padding:24px 22px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;transition:background-color .15s}
+    #yihe-academic-preview .yp-tool:hover{background:var(--yp-surface)}
+    #yihe-academic-preview .yp-tool-label{font-family:var(--yp-mono);font-size:10.5px;color:var(--yp-secondary);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+    #yihe-academic-preview .yp-tool h3{font-family:var(--yp-serif);font-size:22px;font-weight:400;margin-bottom:10px;color:var(--yp-ink)}
+    #yihe-academic-preview .yp-tool p{font-size:13px;color:var(--yp-secondary);line-height:1.72}
+    #yihe-academic-preview .yp-tool-links{display:flex;gap:16px;font-size:12px;font-weight:550;margin-top:18px}
+    #yihe-academic-preview .yp-tool-links a{color:var(--yp-ink);border-bottom:1px solid var(--yp-line);padding-bottom:2px;text-decoration:none}
+    #yihe-academic-preview .yp-tool-links a:hover{color:var(--yp-accent);border-bottom-color:var(--yp-accent)}
+
+    /* Contact & Footer */
+    #yihe-academic-preview .yp-contact{margin-top:52px;padding:30px 0 28px;border-top:2px solid var(--yp-line-strong);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px}
+    #yihe-academic-preview .yp-contact h2{font-family:var(--yp-serif);font-size:28px;font-weight:400;margin-bottom:10px}
+    #yihe-academic-preview .yp-contact p{font-size:13.5px;line-height:1.82;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-contact-links{display:grid;align-content:center;gap:10px;font-size:12.5px;justify-items:start}
+    #yihe-academic-preview .yp-contact-links a,#yihe-academic-preview .yp-contact-links button{color:var(--yp-ink);border-bottom:1px solid var(--yp-line);padding-bottom:2px;text-decoration:none}
+    #yihe-academic-preview .yp-contact-links a:hover,#yihe-academic-preview .yp-contact-links button:hover{color:var(--yp-accent);border-bottom-color:var(--yp-accent)}
+
+    #yihe-academic-preview .yp-activities{border-top:1px solid var(--yp-line);padding:18px 0;color:var(--yp-secondary);font-size:12.5px}
+    #yihe-academic-preview .yp-activities summary{color:var(--yp-ink);font-weight:550;cursor:pointer}
+    #yihe-academic-preview .yp-activities p{margin-top:10px;line-height:1.75}
+    #yihe-academic-preview .yp-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--yp-line);padding-top:18px;font-family:var(--yp-mono);font-size:11px;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-footer a{color:var(--yp-secondary)}
+
+    /* Expanded Figure & BibTeX */
+    #yihe-academic-preview .yp-expanded-figure{padding:20px;margin-top:22px;border:1px solid var(--yp-line);border-radius:3px;background:var(--yp-surface);color:var(--yp-ink)}
+    #yihe-academic-preview .yp-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:16px}
+    #yihe-academic-preview .yp-dialog-head h3{font-family:var(--yp-mono);font-size:12px;font-weight:600;letter-spacing:.04em}
+    #yihe-academic-preview .yp-dialog-head button{background:transparent;color:var(--yp-ink);border:1px solid var(--yp-line);border-radius:2px;font-family:var(--yp-mono);font-size:11px;padding:5px 10px;cursor:pointer}
+    #yihe-academic-preview .yp-dialog-head button:hover{border-color:var(--yp-accent);color:var(--yp-accent)}
+    #yihe-academic-preview .yp-dialog-image{display:block;max-width:100%;max-height:720px;object-fit:contain;background:#fff;margin:auto}
+    #yihe-academic-preview .yp-dialog-caption{font-size:11.5px;color:var(--yp-secondary);margin-top:12px;max-width:800px}
+
+    #yihe-academic-preview .yp-bibtex-box{margin-top:16px;padding:14px 16px;border:1px solid var(--yp-line);border-radius:3px;background:var(--yp-surface-subtle)}
+    #yihe-academic-preview .yp-bibtex-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;font-family:var(--yp-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--yp-secondary)}
+    #yihe-academic-preview .yp-bibtex-head button{background:transparent;color:var(--yp-accent);border:1px solid var(--yp-line);border-radius:2px;font-family:var(--yp-mono);font-size:10.5px;padding:3px 9px;cursor:pointer}
+    #yihe-academic-preview .yp-bibtex-head button:hover{border-color:var(--yp-accent)}
+    #yihe-academic-preview .yp-bibtex-box pre{margin:0;overflow-x:auto;font-family:var(--yp-mono);font-size:11.5px;line-height:1.55;color:var(--yp-ink);white-space:pre-wrap;word-break:break-word}
+
+    #yihe-academic-preview .yp-copy-btn{appearance:none;background:transparent;border:0;padding:0;font-family:inherit;font-size:inherit;font-weight:inherit;color:var(--yp-accent);cursor:pointer;text-decoration:none}
+    #yihe-academic-preview .yp-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--yp-ink);color:var(--yp-page);font-family:var(--yp-mono);font-size:11.5px;padding:8px 16px;border-radius:3px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:99}
+    #yihe-academic-preview .yp-toast.show{opacity:1;transform:translate(-50%,0)}
+
+    /* Clean Responsive Breakpoints */
+    @media(max-width:760px){
+      #yihe-academic-preview .yp-stage{padding:20px 22px 34px}
+      #yihe-academic-preview .yp-hero{grid-template-columns:1fr;gap:26px;padding:28px 0}
+      #yihe-academic-preview .yp-hero-side{flex-direction:row;align-items:center;gap:22px}
+      #yihe-academic-preview .yp-portrait-frame{width:144px;flex:0 0 144px}
+      #yihe-academic-preview .yp-research-index{border-top:0;border-left:1px solid var(--yp-line);padding-top:0;padding-left:18px;flex:1}
+      #yihe-academic-preview .yp-name{font-size:50px}
+      #yihe-academic-preview .yp-cn{font-size:19px;margin-left:10px}
+      #yihe-academic-preview .yp-news{grid-template-columns:1fr;gap:10px}
+      #yihe-academic-preview .yp-paper-body{grid-template-columns:1fr;gap:20px}
+      #yihe-academic-preview .yp-software-row{grid-template-columns:1fr;gap:8px;padding:18px 0}
+      #yihe-academic-preview .yp-tools{grid-template-columns:1fr}
+      #yihe-academic-preview .yp-contact{grid-template-columns:1fr;gap:20px}
+    }
+    @media(max-width:520px){
+      #yihe-academic-preview .yp-stage{padding:16px 16px 28px}
+      #yihe-academic-preview .yp-topline{flex-wrap:wrap;gap:10px}
+      #yihe-academic-preview .yp-hero-side{flex-direction:column;align-items:flex-start}
+      #yihe-academic-preview .yp-portrait-frame{width:156px}
+      #yihe-academic-preview .yp-research-index{border-left:0;border-top:1px solid var(--yp-line);padding-left:0;padding-top:14px;width:100%}
+      #yihe-academic-preview .yp-name{font-size:44px}
+      #yihe-academic-preview .yp-section h2{font-size:25px}
+      #yihe-academic-preview .yp-section-head{grid-template-columns:34px minmax(0,1fr);gap:8px}
+      #yihe-academic-preview .yp-paper h3{font-size:18px}
+      #yihe-academic-preview .yp-nav{gap:8px 18px;font-size:12px}
+    }
+    @media(pointer:coarse){
+      #yihe-academic-preview button,#yihe-academic-preview .yp-nav a,#yihe-academic-preview .yp-socials a,#yihe-academic-preview .yp-paper-links a{min-height:40px;display:inline-flex;align-items:center}
+      #yihe-academic-preview .yp-figure-button{display:block}
+    }
+  </style>
+
+  <div class="yp-stage">
+    <header>
+      <div class="yp-topline">
+        <div class="yp-wordmark"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / research profile</div>
+        <div class="yp-top-controls">
+          <div class="yp-lang-switch" aria-label="Language switch">
+            <span class="is-current" aria-current="page">EN</span>
+            <a href="./zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+          </div>
+          <div class="yp-appearance" role="group" aria-label="Preview appearance">
+            <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="yp-hero">
+        <div>
+          <p class="yp-eyebrow">Computational methods &amp; research software</p>
+          <h1 class="yp-name">Yi He<span class="yp-cn" lang="zh-CN">何熠</span></h1>
+          <p class="yp-role">Ph.D. student · Central South University</p>
+          <p class="yp-bio">I develop interpretable computational methods for <strong>spatial transcriptomics</strong>, from tissue architecture to neuronal projection prediction. I also work on <strong>datacenter networks</strong> and communication optimization for distributed training.</p>
+          <div class="yp-socials">
+            <a class="yp-link-primary" href="https://github.com/yihe-csu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://orcid.org/0009-0005-7430-428X" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+            <button type="button" class="yp-copy-btn" data-copy-email="yihe_csu@csu.edu.cn" title="Copy yihe_csu@csu.edu.cn">yihe_csu@csu.edu.cn ⧉</button>
+            <a href="#yp-contact">Collaborate ↓</a>
+          </div>
+        </div>
+
+        <aside class="yp-hero-side" aria-label="Portrait and research areas">
+          <div class="yp-portrait-frame">
+            <img class="yp-portrait" src="./assets/portrait.webp" alt="Yi He portrait" width="232" height="232">
+          </div>
+          <div class="yp-research-index">
+            <div class="yp-track-item">
+              <span class="yp-track-kicker">01 / Spatial omics</span>
+              <p class="yp-index-title">Tissue structure &amp; identity</p>
+              <p class="yp-index-desc">Domains · interfaces · projections</p>
+            </div>
+            <div class="yp-track-item">
+              <span class="yp-track-kicker">02 / Network systems</span>
+              <p class="yp-index-title">Distributed training comms</p>
+              <p class="yp-index-desc">RDMA · load balancing · collectives</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <nav class="yp-nav" aria-label="Research profile sections">
+        <a href="#yp-spatial"><span>01</span>Spatial omics</a>
+        <a href="#yp-networks"><span>02</span>Datacenter networks</a>
+        <a href="#yp-software"><span>03</span>Research software</a>
+        <a href="#yp-tools"><span>04</span>Developer tools</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="yp-news" aria-label="Recent updates">
+        <div class="yp-news-head">Recent updates</div>
+        <ul class="yp-news-list">
+          <li><span class="yp-news-date">2026</span><span><strong>SAGE</strong> published in <em>Advanced Science</em> — spatially aware gene selection and dual-view embedding fusion.</span></li>
+          <li><span class="yp-news-date">2026</span><span><strong>CoLB</strong> accepted at <em>ISPA 2026 (ANS Special Session)</em> — collective-aware load balancing for RDMA networks.</span></li>
+          <li><span class="yp-news-date">2026</span><span><strong>stEDGE</strong> preprint released on <em>bioRxiv</em> with open-source code and ReadTheDocs tutorials.</span></li>
+          <li><span class="yp-news-date">2026</span><span>Released Windows AI developer tools: <strong>AgentBar</strong>, <strong>GravityHUD</strong> and <strong>CodexHUD</strong>.</span></li>
+        </ul>
+      </section>
+
+      <div class="yp-filter-bar" role="group" aria-label="Filter publications by status">
+        <button type="button" class="yp-filter-btn" data-filter="all" aria-pressed="true">All (12)</button>
+        <button type="button" class="yp-filter-btn" data-filter="published" aria-pressed="false">Published &amp; Accepted (6)</button>
+        <button type="button" class="yp-filter-btn" data-filter="inprogress" aria-pressed="false">Preprint &amp; Under Review (6)</button>
+      </div>
+
+      <section class="yp-section" id="yp-spatial" aria-labelledby="yp-spatial-title">
+        <div class="yp-section-head"><span class="yp-section-number">01</span><div><h2 id="yp-spatial-title">Spatial transcriptomics<br>&amp; computational biology</h2><p class="yp-section-note">Interpretable models of tissue domains, interfaces and neuronal projections.</p></div></div>
+        <div><article class="yp-paper" id="yp-paper-sage" data-paper="sage" data-track="spatial_omics" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">SAGE</span><span class="yp-status published">Published</span></div>
+ <h3><a href="https://doi.org/10.1002/advs.202520333" target="_blank" rel="noopener noreferrer">SAGE: Spatially Aware Gene Selection and Dual-View Embedding Fusion for Domain Identification in Spatial Transcriptomics</a></h3>
+ <p class="yp-authors"><strong>Yi He</strong>, Yunpei Xu, Liqing Ding, Hong-Dong Li, Yaohang Li, Shaokai Wang</p><p class="yp-venue"><em>Advanced Science</em> · 2026</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="sage" aria-label="Enlarge SAGE research figure"><img data-paper-image="sage" alt="Full SAGE framework: gene selection, dual-view embedding and downstream analysis."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>SAGE · method overview</figcaption></figure>
+ <div><p class="yp-summary">Task-directed gene selection and dual-view graph representation learning for interpretable spatial domain identification.</p><p class="yp-topicline">Gene selection · dual-view graphs · spatial domains</p><div class="yp-paper-links"><a href="https://doi.org/10.1002/advs.202520333" target="_blank" rel="noopener noreferrer">Paper ↗</a><a href="https://github.com/yihe-csu/SAGE" target="_blank" rel="noopener noreferrer">Code ↗</a><button type="button" data-open-figure="sage">View figure ↗</button><button type="button" data-toggle-bib="sage" aria-expanded="false">BibTeX</button></div></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-sage" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="sage">Copy BibTeX</button></div><pre>@article{he2026sage,
+  title     = {SAGE: Spatially Aware Gene Selection and Dual-View Embedding Fusion for Domain Identification in Spatial Transcriptomics},
+  author    = {Yi He and Yunpei Xu and Liqing Ding and Hong-Dong Li and Yaohang Li and Shaokai Wang},
+  journal   = {Advanced Science},
+  year      = {2026},
+  doi       = {10.1002/advs.202520333}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-sage" data-figure-key="sage" hidden>
+ <div class="yp-dialog-head"><h3>SAGE · method overview</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Full SAGE framework: gene selection, dual-view embedding and downstream analysis."><p class="yp-dialog-caption">Full SAGE framework: gene selection, dual-view embedding and downstream analysis.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-stedge" data-paper="stedge" data-track="spatial_omics" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">stEDGE</span><span class="yp-status preprint">Preprint</span></div>
+ <h3><a href="https://doi.org/10.64898/2026.09.15.751915" target="_blank" rel="noopener noreferrer">stEDGE enables edge-guided multiscale reconstruction of hierarchical spatial domains and transition interfaces in spatial transcriptomics</a></h3>
+ <p class="yp-authors"><strong>Yi He</strong>, Shuqi Chen, Liqing Ding, Ruimin He, Xiaoqing Peng, Guihua Duan, Honglin Zhu, Hong-Dong Li, Shaokai Wang, Jianxin Wang</p><p class="yp-venue"><em>bioRxiv</em> · 2026</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="stedge" aria-label="Enlarge stEDGE research figure"><img data-paper-image="stedge" alt="Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>stEDGE · method overview</figcaption></figure>
+ <div><p class="yp-summary">Boundary-guided reconstruction of spatial domain hierarchies, transition interfaces and multiscale gene programs.</p><p class="yp-topicline">Boundary modeling · tissue hierarchy · gene programs</p><div class="yp-paper-links"><a href="https://doi.org/10.64898/2026.09.15.751915" target="_blank" rel="noopener noreferrer">Paper ↗</a><a href="https://github.com/yihe-csu/stEDGE" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://stedge-tutorials.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Docs ↗</a><button type="button" data-open-figure="stedge">View figure ↗</button><button type="button" data-toggle-bib="stedge" aria-expanded="false">BibTeX</button></div></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-stedge" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="stedge">Copy BibTeX</button></div><pre>@article{he2026stedge,
+  title     = {stEDGE enables edge-guided multiscale reconstruction of hierarchical spatial domains and transition interfaces in spatial transcriptomics},
+  author    = {Yi He and Shuqi Chen and Liqing Ding and Ruimin He and Xiaoqing Peng and Guihua Duan and Honglin Zhu and Hong-Dong Li and Shaokai Wang and Jianxin Wang},
+  journal   = {bioRxiv},
+  year      = {2026},
+  doi       = {10.64898/2026.09.15.751915}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-stedge" data-figure-key="stedge" hidden>
+ <div class="yp-dialog-head"><h3>stEDGE · method overview</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules."><p class="yp-dialog-caption">Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-coprojnet" data-paper="coprojnet" data-track="spatial_omics" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">CoProjNet</span><span class="yp-status preprint">Preparing for submission</span></div>
+ <h3>CoProjNet: Co-projection-aware learning for transcriptome-based neuronal projection prediction</h3>
+ <p class="yp-authors"><strong>Yi He</strong> et al.</p><p class="yp-venue">Manuscript in preparation</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="coprojnet" aria-label="Enlarge CoProjNet research figure"><img data-paper-image="coprojnet" alt="Thumbnail shows the model architecture. Enlarged view includes downstream projection applications."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>CoProjNet · model architecture</figcaption></figure>
+ <div><p class="yp-summary">Co-projection-aware learning from gene expression and anatomical position for multi-target neuronal projection prediction.</p><p class="yp-topicline">Co-projection graphs · cross-attention · multi-label prediction</p><div class="yp-paper-links"><button type="button" data-open-figure="coprojnet">View figure ↗</button></div></div></div>
+ 
+ <div class="yp-expanded-figure" id="yp-full-coprojnet" data-figure-key="coprojnet" hidden>
+ <div class="yp-dialog-head"><h3>CoProjNet · model architecture</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Thumbnail shows the model architecture. Enlarged view includes downstream projection applications."><p class="yp-dialog-caption">Thumbnail shows the model architecture. Enlarged view includes downstream projection applications.</p></div>
+ </article></div>
+      </section>
+
+      <section class="yp-section" id="yp-networks" aria-labelledby="yp-networks-title">
+        <div class="yp-section-head"><span class="yp-section-number">02</span><div><h2 id="yp-networks-title">Datacenter networks<br>&amp; distributed training</h2><p class="yp-section-note">PFC-aware load balancing, training semantics and synchronization-sensitive communication.</p></div></div>
+        <div><div class="yp-subgroup-wrap"><div class="yp-subgroup">PFC-aware load balancing</div>
+<article class="yp-paper" id="yp-paper-clb" data-paper="clb" data-track="datacenter_networks" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">CLB</span><span class="yp-status published">Published</span></div>
+ <h3><a href="https://doi.org/10.22967/HCIS.2024.14.059" target="_blank" rel="noopener noreferrer">A Novel Load Balancing Scheme Based on PFC Prediction in Lossless Datacenter Networks</a></h3>
+ <p class="yp-authors">Jin Wang, <strong>Yi He</strong>, Wangqing Luo, Shuying Rao, Jinbin Hu</p><p class="yp-venue"><em>Human-centric Computing and Information Sciences</em> · 2024</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="clb" aria-label="Enlarge CLB research figure"><img data-paper-image="clb" alt="Route classification and forwarding in the PFC-aware coflow load balancing framework."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>CLB · routing framework</figcaption></figure>
+ <div><p class="yp-summary">PFC prediction and coflow-aware load balancing for reducing completion delays in lossless datacenter networks.</p><p class="yp-topicline">PFC prediction · coflow completion · routing</p><div class="yp-paper-links"><a href="https://doi.org/10.22967/HCIS.2024.14.059" target="_blank" rel="noopener noreferrer">Paper ↗</a><button type="button" data-open-figure="clb">View figure ↗</button><button type="button" data-toggle-bib="clb" aria-expanded="false">BibTeX</button></div></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-clb" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="clb">Copy BibTeX</button></div><pre>@article{wang2024clb,
+  title     = {A Novel Load Balancing Scheme Based on PFC Prediction in Lossless Datacenter Networks},
+  author    = {Jin Wang and Yi He and Wangqing Luo and Shuying Rao and Jinbin Hu},
+  journal   = {Human-centric Computing and Information Sciences},
+  year      = {2024},
+  doi       = {10.22967/HCIS.2024.14.059}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-clb" data-figure-key="clb" hidden>
+ <div class="yp-dialog-head"><h3>CLB · routing framework</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Route classification and forwarding in the PFC-aware coflow load balancing framework."><p class="yp-dialog-caption">Route classification and forwarding in the PFC-aware coflow load balancing framework.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-rlb_icpp" data-paper="rlb_icpp" data-track="datacenter_networks" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">RLB / Conference</span><span class="yp-status published">Published</span></div>
+ <h3><a href="https://doi.org/10.1145/3605573.3605617" target="_blank" rel="noopener noreferrer">RLB: Reordering-Robust Load Balancing in Lossless Datacenter Networks</a></h3>
+ <p class="yp-authors">Jinbin Hu, <strong>Yi He</strong>, Jin Wang, Wangqing Luo, Jiawei Huang</p><p class="yp-venue"><em>ICPP</em> · 2023</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="rlb_icpp" aria-label="Enlarge RLB research figure"><img data-paper-image="rlb_icpp" alt="PFC prediction and rerouting modules in the ICPP conference version."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>RLB · conference framework</figcaption></figure>
+ <div><p class="yp-summary">PFC-aware rerouting and packet recirculation for reordering-robust load balancing in lossless networks.</p><p class="yp-topicline">PFC awareness · rerouting · packet recirculation</p><div class="yp-paper-links"><a href="https://doi.org/10.1145/3605573.3605617" target="_blank" rel="noopener noreferrer">Paper ↗</a><button type="button" data-open-figure="rlb_icpp">View figure ↗</button><button type="button" data-toggle-bib="rlb_icpp" aria-expanded="false">BibTeX</button></div><p class="yp-relation"><a href="#yp-paper-rlb_ton">Journal extension ↓</a> · part of the RLB research series</p></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-rlb_icpp" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="rlb_icpp">Copy BibTeX</button></div><pre>@inproceedings{hu2023rlbicpp,
+  title     = {RLB: Reordering-Robust Load Balancing in Lossless Datacenter Networks},
+  author    = {Jinbin Hu and Yi He and Jin Wang and Wangqing Luo and Jiawei Huang},
+  booktitle = {ICPP},
+  year      = {2023},
+  doi       = {10.1145/3605573.3605617}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-rlb_icpp" data-figure-key="rlb_icpp" hidden>
+ <div class="yp-dialog-head"><h3>RLB · conference framework</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="PFC prediction and rerouting modules in the ICPP conference version."><p class="yp-dialog-caption">PFC prediction and rerouting modules in the ICPP conference version.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-rlb_ton" data-paper="rlb_ton" data-track="datacenter_networks" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">RLB / Journal extension</span><span class="yp-status published">Published</span></div>
+ <h3><a href="https://doi.org/10.1109/TNET.2024.3403671" target="_blank" rel="noopener noreferrer">Enhancing Load Balancing With In-Network Recirculation to Prevent Packet Reordering in Lossless Data Centers</a></h3>
+ <p class="yp-authors">Jinbin Hu, <strong>Yi He</strong>, Wangqing Luo, Jiawei Huang, Jin Wang</p><p class="yp-venue"><em>IEEE/ACM Transactions on Networking</em> · 2024</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="rlb_ton" aria-label="Enlarge RLB research figure"><img data-paper-image="rlb_ton" alt="In-network packet recirculation and forwarding decisions in the journal extension."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>RLB · in-network recirculation</figcaption></figure>
+ <div><p class="yp-summary">An extended RLB design using in-network recirculation to mitigate packet reordering in lossless data centers.</p><p class="yp-topicline">Lossless networks · reordering · programmable switches</p><div class="yp-paper-links"><a href="https://doi.org/10.1109/TNET.2024.3403671" target="_blank" rel="noopener noreferrer">Paper ↗</a><button type="button" data-open-figure="rlb_ton">View figure ↗</button><button type="button" data-toggle-bib="rlb_ton" aria-expanded="false">BibTeX</button></div><p class="yp-relation"><a href="#yp-paper-rlb_icpp">Conference version ↑</a> · part of the RLB research series</p></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-rlb_ton" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="rlb_ton">Copy BibTeX</button></div><pre>@article{hu2024rlbton,
+  title     = {Enhancing Load Balancing With In-Network Recirculation to Prevent Packet Reordering in Lossless Data Centers},
+  author    = {Jinbin Hu and Yi He and Wangqing Luo and Jiawei Huang and Jin Wang},
+  journal   = {IEEE/ACM Transactions on Networking},
+  year      = {2024},
+  doi       = {10.1109/TNET.2024.3403671}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-rlb_ton" data-figure-key="rlb_ton" hidden>
+ <div class="yp-dialog-head"><h3>RLB · in-network recirculation</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="In-network packet recirculation and forwarding decisions in the journal extension."><p class="yp-dialog-caption">In-network packet recirculation and forwarding decisions in the journal extension.</p></div>
+ </article>
+</div>
+<div class="yp-subgroup-wrap"><div class="yp-subgroup">Training-aware networking</div>
+<article class="yp-paper" id="yp-paper-talb_iwqos" data-paper="talb_iwqos" data-track="datacenter_networks" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">TaLB / Conference</span><span class="yp-status published">Published</span></div>
+ <h3><a href="https://ieeexplore.ieee.org/document/10682910/" target="_blank" rel="noopener noreferrer">TaLB: Tensor-aware Load Balancing for Distributed DNN Training Acceleration</a></h3>
+ <p class="yp-authors">Jinbin Hu, <strong>Yi He</strong>, Wangqing Luo, Jiawei Huang, Jianxin Wang, Jin Wang</p><p class="yp-venue"><em>IEEE/ACM IWQoS</em> · 2024</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="talb_iwqos" aria-label="Enlarge TaLB research figure"><img data-paper-image="talb_iwqos" alt="Tensor priority parsing, congestion estimation and forwarding in the IWQoS version."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>TaLB · tensor-aware forwarding</figcaption></figure>
+ <div><p class="yp-summary">Tensor-aware load balancing that incorporates tensor integrity and priority to accelerate distributed DNN training.</p><p class="yp-topicline">Tensor priority · tensor integrity · load balancing</p><div class="yp-paper-links"><a href="https://ieeexplore.ieee.org/document/10682910/" target="_blank" rel="noopener noreferrer">Paper ↗</a><button type="button" data-open-figure="talb_iwqos">View figure ↗</button><button type="button" data-toggle-bib="talb_iwqos" aria-expanded="false">BibTeX</button></div><p class="yp-relation"><a href="#yp-paper-talb_ton">Journal extension ↓</a> · part of the TaLB research series</p></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-talb_iwqos" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="talb_iwqos">Copy BibTeX</button></div><pre>@inproceedings{hu2024talbiwqos,
+  title     = {TaLB: Tensor-aware Load Balancing for Distributed DNN Training Acceleration},
+  author    = {Jinbin Hu and Yi He and Wangqing Luo and Jiawei Huang and Jianxin Wang and Jin Wang},
+  booktitle = {IEEE/ACM IWQoS},
+  year      = {2024},
+  url       = {https://ieeexplore.ieee.org/document/10682910/}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-talb_iwqos" data-figure-key="talb_iwqos" hidden>
+ <div class="yp-dialog-head"><h3>TaLB · tensor-aware forwarding</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Tensor priority parsing, congestion estimation and forwarding in the IWQoS version."><p class="yp-dialog-caption">Tensor priority parsing, congestion estimation and forwarding in the IWQoS version.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-talb_ton" data-paper="talb_ton" data-track="datacenter_networks" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">TaLB / Journal extension</span><span class="yp-status review">Under review · second round</span></div>
+ <h3>Enhanced Tensor-aware Load Balancing with BRT-driven Bandwidth Allocation to Accelerate Distributed DNN Training</h3>
+ <p class="yp-authors">Jinbin Hu, <strong>Yi He</strong>, Wangqing Luo, Jiawei Huang, Jianxin Wang, Jin Wang</p><p class="yp-venue"><em>IEEE/ACM Transactions on Networking</em> · submitted manuscript</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="talb_ton" aria-label="Enlarge TaLB research figure"><img data-paper-image="talb_ton" alt="The extended framework includes BRT-driven bandwidth allocation."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>TaLB · bandwidth allocation</figcaption></figure>
+ <div><p class="yp-summary">Tensor-aware load balancing extended with BRT-driven bandwidth allocation for heterogeneous distributed training.</p><p class="yp-topicline">Tensor awareness · bandwidth allocation · heterogeneous training</p><div class="yp-paper-links"><button type="button" data-open-figure="talb_ton">View figure ↗</button></div><p class="yp-relation"><a href="#yp-paper-talb_iwqos">Conference version ↑</a> · part of the TaLB research series</p></div></div>
+ 
+ <div class="yp-expanded-figure" id="yp-full-talb_ton" data-figure-key="talb_ton" hidden>
+ <div class="yp-dialog-head"><h3>TaLB · bandwidth allocation</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="The extended framework includes BRT-driven bandwidth allocation."><p class="yp-dialog-caption">The extended framework includes BRT-driven bandwidth allocation.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-colb" data-paper="colb" data-track="datacenter_networks" data-status-group="published">
+ <div class="yp-paper-meta"><span class="yp-method">CoLB</span><span class="yp-status accepted">Accepted</span></div>
+ <h3>CoLB: Collective-Aware Load Balancing for RDMA Networks</h3>
+ <p class="yp-authors">Wangqing Luo, Jinbin Hu, <strong>Yi He</strong>, Pradip Kumar Sharma, Jin Wang</p><p class="yp-venue"><em>ISPA · ANS Special Session</em> · 2026</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="colb" aria-label="Enlarge CoLB research figure"><img data-paper-image="colb" alt="Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>CoLB · initial-path assignment</figcaption></figure>
+ <div><p class="yp-summary">Collective-aware initial QP path assignment with cost-aware admission and exact template reuse for RDMA networks.</p><p class="yp-topicline">Collective readiness · QP assignment · coordination cost</p><div class="yp-paper-links"><a href="https://ieee-ai-for-science.org/2026/ispa/ISPA_Accepted_Paper_List.php" target="_blank" rel="noopener noreferrer">Acceptance ↗</a><button type="button" data-open-figure="colb">View figure ↗</button><button type="button" data-toggle-bib="colb" aria-expanded="false">BibTeX</button></div></div></div>
+ <div class="yp-bibtex-box" id="yp-bib-colb" hidden><div class="yp-bibtex-head"><span>BibTeX</span><button type="button" data-copy-bib="colb">Copy BibTeX</button></div><pre>@inproceedings{luo2026colb,
+  title     = {CoLB: Collective-Aware Load Balancing for RDMA Networks},
+  author    = {Wangqing Luo and Jinbin Hu and Yi He and Pradip Kumar Sharma and Jin Wang},
+  booktitle = {ISPA 2026 — ANS Special Session},
+  year      = {2026},
+  note      = {Accepted}
+}</pre></div>
+ <div class="yp-expanded-figure" id="yp-full-colb" data-figure-key="colb" hidden>
+ <div class="yp-dialog-head"><h3>CoLB · initial-path assignment</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript."><p class="yp-dialog-caption">Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript.</p></div>
+ </article>
+</div>
+<div class="yp-subgroup-wrap"><div class="yp-subgroup">Synchronization-sensitive communication</div>
+<article class="yp-paper" id="yp-paper-quietpath" data-paper="quietpath" data-track="datacenter_networks" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">QuietPath</span><span class="yp-status review">Under review</span></div>
+ <h3>QuietPath: Synchronization-Aware Path Exposure Control for Distributed Training</h3>
+ <p class="yp-authors"><strong>Yi He</strong> et al.</p><p class="yp-venue">Manuscript under review</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="quietpath" aria-label="Enlarge QuietPath research figure"><img data-paper-image="quietpath" alt="Budgeted path exposure, emergence of a straggler path and sticky isolation."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>QuietPath · exposure control</figcaption></figure>
+ <div><p class="yp-summary">Synchronization-aware path exposure control for reducing tail amplification in distributed training.</p><p class="yp-topicline">Path exposure · synchronization tails · isolation</p><div class="yp-paper-links"><button type="button" data-open-figure="quietpath">View figure ↗</button></div></div></div>
+ 
+ <div class="yp-expanded-figure" id="yp-full-quietpath" data-figure-key="quietpath" hidden>
+ <div class="yp-dialog-head"><h3>QuietPath · exposure control</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Budgeted path exposure, emergence of a straggler path and sticky isolation."><p class="yp-dialog-caption">Budgeted path exposure, emergence of a straggler path and sticky isolation.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-iterapred" data-paper="iterapred" data-track="datacenter_networks" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">IteraPred</span><span class="yp-status review">Under review</span></div>
+ <h3>IteraPred: Iteration-Aware Predictive Load Balancing for Distributed DNN Training</h3>
+ <p class="yp-authors"><strong>Yi He</strong> et al.</p><p class="yp-venue">Manuscript under review</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="iterapred" aria-label="Enlarge IteraPred research figure"><img data-paper-image="iterapred" alt="Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>IteraPred · overall framework</figcaption></figure>
+ <div><p class="yp-summary">Iteration-aware predictive load balancing that incorporates training periodicity, gradient importance and bounded loss tolerance.</p><p class="yp-topicline">Iteration prediction · gradient importance · lossy RDMA</p><div class="yp-paper-links"><button type="button" data-open-figure="iterapred">View figure ↗</button></div></div></div>
+ 
+ <div class="yp-expanded-figure" id="yp-full-iterapred" data-figure-key="iterapred" hidden>
+ <div class="yp-dialog-head"><h3>IteraPred · overall framework</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying."><p class="yp-dialog-caption">Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying.</p></div>
+ </article>
+<article class="yp-paper" id="yp-paper-stepstagger" data-paper="stepstagger" data-track="datacenter_networks" data-status-group="inprogress">
+ <div class="yp-paper-meta"><span class="yp-method">StepStagger</span><span class="yp-status review">Under review</span></div>
+ <h3>StepStagger: Proactive Sender-side Burst Shaping for Synchronous Distributed Training</h3>
+ <p class="yp-authors"><strong>Yi He</strong> et al.</p><p class="yp-venue">Manuscript under review</p>
+ <div class="yp-paper-body"><figure><button type="button" class="yp-figure-button" data-open-figure="stepstagger" aria-label="Enlarge StepStagger research figure"><img data-paper-image="stepstagger" alt="Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection."><span class="yp-expand" aria-hidden="true">Enlarge ↗</span></button><figcaption>StepStagger · sender-side shaping</figcaption></figure>
+ <div><p class="yp-summary">Proactive sender-side burst shaping at collective launch for synchronous distributed training.</p><p class="yp-topicline">Collective launch · adaptive windows · burst shaping</p><div class="yp-paper-links"><button type="button" data-open-figure="stepstagger">View figure ↗</button></div></div></div>
+ 
+ <div class="yp-expanded-figure" id="yp-full-stepstagger" data-figure-key="stepstagger" hidden>
+ <div class="yp-dialog-head"><h3>StepStagger · sender-side shaping</h3><button type="button" data-close-figure>Close figure ×</button></div>
+ <img class="yp-dialog-image" alt="Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection."><p class="yp-dialog-caption">Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection.</p></div>
+ </article>
+</div>
+</div>
+      </section>
+
+      <section class="yp-section" id="yp-software" aria-labelledby="yp-software-title">
+        <div class="yp-section-head"><span class="yp-section-number">03</span><div><h2 id="yp-software-title">Research software</h2><p class="yp-section-note">Code and documentation for putting research methods to work.</p></div></div>
+        <div class="yp-software-list">
+          <div class="yp-software-row">
+            <a class="yp-software-name" href="https://github.com/yihe-csu/SAGE" target="_blank" rel="noopener noreferrer">SAGE</a>
+            <div class="yp-software-main">
+              <p class="yp-software-desc">Spatially aware gene selection and dual-view domain identification.</p>
+              <span class="yp-stack-tag">PyTorch · GNN · Spatial Transcriptomics</span>
+            </div>
+            <div class="yp-software-links"><a href="https://github.com/yihe-csu/SAGE" target="_blank" rel="noopener noreferrer">Code ↗</a></div>
+          </div>
+          <div class="yp-software-row">
+            <a class="yp-software-name" href="https://github.com/yihe-csu/stEDGE" target="_blank" rel="noopener noreferrer">stEDGE</a>
+            <div class="yp-software-main">
+              <p class="yp-software-desc">Boundary-guided tissue hierarchies and transition interfaces.</p>
+              <span class="yp-stack-tag">Python · Scanpy · ReadTheDocs</span>
+            </div>
+            <div class="yp-software-links"><a href="https://github.com/yihe-csu/stEDGE" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://stedge-tutorials.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Docs ↗</a></div>
+          </div>
+          <div class="yp-software-row">
+            <a class="yp-software-name" href="https://github.com/yihe-csu/NicheMap" target="_blank" rel="noopener noreferrer">NicheMap</a>
+            <div class="yp-software-main">
+              <p class="yp-software-desc">Spatial niche identification and cell-type neighborhood analysis.</p>
+              <span class="yp-stack-tag">Python · Xenium · ReadTheDocs</span>
+            </div>
+            <div class="yp-software-links"><a href="https://github.com/yihe-csu/NicheMap" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://nichemap-tutorials.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Docs ↗</a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="yp-section" id="yp-tools" aria-labelledby="yp-tools-title">
+        <div class="yp-section-head"><span class="yp-section-number">04</span><div><h2 id="yp-tools-title">AI developer tools</h2><p class="yp-section-note">Independent Windows tools built around everyday AI coding workflows.</p></div></div>
+        <div class="yp-tools">
+          <article class="yp-tool"><div><p class="yp-tool-label">Taskbar monitor</p><h3>AgentBar</h3><p>A compact taskbar monitor for Antigravity and Codex, with live quotas and task-status signals.</p></div><div class="yp-tool-links"><a href="https://github.com/yihe-csu/AgentBar" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://github.com/yihe-csu/AgentBar/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></div></article>
+          <article class="yp-tool"><div><p class="yp-tool-label">Antigravity companion</p><h3>GravityHUD</h3><p>A lightweight title-bar HUD for Antigravity, with local quota and usage visibility.</p></div><div class="yp-tool-links"><a href="https://github.com/yihe-csu/GravityHUD" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://github.com/yihe-csu/GravityHUD/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></div></article>
+          <article class="yp-tool"><div><p class="yp-tool-label">Codex companion</p><h3>CodexHUD</h3><p>A native Windows HUD for Codex, with quota tracking and session usage visibility.</p></div><div class="yp-tool-links"><a href="https://github.com/yihe-csu/CodexHUD" target="_blank" rel="noopener noreferrer">Code ↗</a><a href="https://github.com/yihe-csu/CodexHUD/releases" target="_blank" rel="noopener noreferrer">Releases ↗</a></div></article>
+        </div>
+      </section>
+
+      <section class="yp-contact" id="yp-contact" aria-labelledby="yp-contact-title">
+        <div><h2 id="yp-contact-title">Let’s discuss research.</h2><p>I welcome discussions on interpretable spatial transcriptomics, tissue architecture and neuronal projection prediction, as well as RDMA networking and communication optimization for distributed training.</p></div>
+        <div class="yp-contact-links"><button type="button" class="yp-copy-btn" data-copy-email="yihe_csu@csu.edu.cn" title="Click to copy email">yihe_csu@csu.edu.cn ⧉</button><a href="https://github.com/yihe-csu" target="_blank" rel="noopener noreferrer">Find me on GitHub ↗</a><a href="https://orcid.org/0009-0005-7430-428X" target="_blank" rel="noopener noreferrer">ORCID profile ↗</a></div>
+      </section>
+
+      <details class="yp-activities"><summary>Academic activities &amp; selected inventor records</summary><p><strong>Presentations:</strong> IWQoS 2024 · ICPP 2023.</p><p><strong>Inventor records:</strong> PFC-aware load balancing, packet recirculation and tensor-aware data transmission. Selected identifiers from the historical CV: CN115022227B, CN115134308B and CN114938350B.</p></details>
+    </main>
+
+    <footer class="yp-footer"><span>Yi He · Central South University</span><span>Research profile · <a href="#yp-spatial">Back to research ↑</a></span></footer>
+  </div>
+  <div class="yp-toast" id="yp-toast" role="status" aria-live="polite"></div>
+
+  <script type="application/json" id="yp-figure-data">{"sage":{"label":"SAGE · method overview","alt":"Full SAGE framework: gene selection, dual-view embedding and downstream analysis.","caption":"Full SAGE framework: gene selection, dual-view embedding and downstream analysis.","full":"./assets/sage-full.webp"},"stedge":{"label":"stEDGE · method overview","alt":"Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules.","caption":"Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules.","full":"./assets/stedge-full.webp","thumb":"./assets/stedge.webp"},"coprojnet":{"label":"CoProjNet · model architecture","alt":"Thumbnail shows the model architecture. Enlarged view includes downstream projection applications.","caption":"Thumbnail shows the model architecture. Enlarged view includes downstream projection applications.","full":"./assets/coprojnet-full.webp","thumb":"./assets/coprojnet.webp"},"clb":{"label":"CLB · routing framework","alt":"Route classification and forwarding in the PFC-aware coflow load balancing framework.","caption":"Route classification and forwarding in the PFC-aware coflow load balancing framework.","full":"./assets/clb-full.webp"},"rlb_icpp":{"label":"RLB · conference framework","alt":"PFC prediction and rerouting modules in the ICPP conference version.","caption":"PFC prediction and rerouting modules in the ICPP conference version.","full":"./assets/rlb_icpp-full.webp"},"rlb_ton":{"label":"RLB · in-network recirculation","alt":"In-network packet recirculation and forwarding decisions in the journal extension.","caption":"In-network packet recirculation and forwarding decisions in the journal extension.","full":"./assets/rlb_ton-full.webp"},"talb_iwqos":{"label":"TaLB · tensor-aware forwarding","alt":"Tensor priority parsing, congestion estimation and forwarding in the IWQoS version.","caption":"Tensor priority parsing, congestion estimation and forwarding in the IWQoS version.","full":"./assets/talb_iwqos-full.webp"},"talb_ton":{"label":"TaLB · bandwidth allocation","alt":"The extended framework includes BRT-driven bandwidth allocation.","caption":"The extended framework includes BRT-driven bandwidth allocation.","full":"./assets/talb_ton-full.webp"},"quietpath":{"label":"QuietPath · exposure control","alt":"Budgeted path exposure, emergence of a straggler path and sticky isolation.","caption":"Budgeted path exposure, emergence of a straggler path and sticky isolation.","full":"./assets/quietpath-full.webp"},"iterapred":{"label":"IteraPred · overall framework","alt":"Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying.","caption":"Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying.","full":"./assets/iterapred-full.webp"},"stepstagger":{"label":"StepStagger · sender-side shaping","alt":"Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection.","caption":"Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection.","full":"./assets/stepstagger-full.webp"},"colb":{"label":"CoLB · initial-path assignment","alt":"Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript.","caption":"Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript.","full":"./assets/colb-full.webp"}}</script>
+  <script>
+    (()=>{
+      const root=document.getElementById('yihe-academic-preview');
+      const figures=JSON.parse(root.querySelector('#yp-figure-data').textContent);
+      const toast=root.querySelector('#yp-toast');
+      let toastTimer=null;
+      const showToast=(msg)=>{if(!toast)return;toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2000);};
+      const copyText=async(text,label)=>{
+        try{await navigator.clipboard.writeText(text);showToast(label);}
+        catch{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();showToast(label);}
+      };
+      root.querySelectorAll('img[data-paper-image]').forEach(img=>{const f=figures[img.dataset.paperImage];img.loading='lazy';img.decoding='async';img.src=f.thumb||f.full;});
+      const applyFilter=(mode)=>{
+        root.querySelectorAll('.yp-paper').forEach(el=>{
+          const g=el.dataset.statusGroup||'inprogress';
+          el.hidden=(mode!=='all'&&g!==mode);
+        });
+        root.querySelectorAll('.yp-subgroup-wrap').forEach(wrap=>{
+          const anyVis=[...wrap.querySelectorAll('.yp-paper')].some(p=>!p.hidden);
+          wrap.hidden=!anyVis;
+        });
+      };
+      const navLinks=[...root.querySelectorAll('.yp-nav a')];
+      const sections=['yp-spatial','yp-networks','yp-software','yp-tools'].map(id=>root.querySelector('#'+id)).filter(Boolean);
+      if('IntersectionObserver' in window&&sections.length){
+        const obs=new IntersectionObserver(entries=>{
+          const vis=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);
+          if(vis.length){const id='#'+vis[0].target.id;navLinks.forEach(a=>a.classList.toggle('is-active',a.getAttribute('href')===id));}
+        },{rootMargin:'-18% 0px -65% 0px',threshold:0});
+        sections.forEach(s=>obs.observe(s));
+      }
+      root.addEventListener('click',event=>{
+        const theme=event.target.closest('[data-theme-choice]');
+        if(theme){root.dataset.theme=theme.dataset.themeChoice;root.querySelectorAll('[data-theme-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===theme)));return;}
+        const filt=event.target.closest('[data-filter]');
+        if(filt){root.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filt)));applyFilter(filt.dataset.filter);return;}
+        const emailBtn=event.target.closest('[data-copy-email]');
+        if(emailBtn){const addr=emailBtn.dataset.copyEmail;copyText(addr,'Copied '+addr+' ✓');return;}
+        const bibToggle=event.target.closest('[data-toggle-bib]');
+        if(bibToggle){const box=root.querySelector('#yp-bib-'+bibToggle.dataset.toggleBib);if(box){box.hidden=!box.hidden;bibToggle.setAttribute('aria-expanded',String(!box.hidden));}return;}
+        const bibCopy=event.target.closest('[data-copy-bib]');
+        if(bibCopy){const box=root.querySelector('#yp-bib-'+bibCopy.dataset.copyBib);if(box){const pre=box.querySelector('pre');if(pre)copyText(pre.textContent,'BibTeX copied ✓');}return;}
+        const trigger=event.target.closest('[data-open-figure]');
+        if(trigger){const key=trigger.dataset.openFigure;const f=figures[key];const panel=root.querySelector('#yp-full-'+key);const image=panel.querySelector('img');image.src=f.full;image.alt=f.alt;panel.hidden=false;panel.querySelector('[data-close-figure]').focus({preventScroll:true});return;}
+        const close=event.target.closest('[data-close-figure]');
+        if(close){const panel=close.closest('.yp-expanded-figure');panel.hidden=true;root.querySelector('[data-open-figure="'+panel.dataset.figureKey+'"]').focus({preventScroll:true});}
+      });
+    })();
+  </script>
+</div>
+
+</body>
+</html>
