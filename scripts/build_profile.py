@@ -185,7 +185,7 @@ def render_article(k, lang='en'):
             venue = 'Manuscript in preparation' if status == 'Preparing for submission' else 'Manuscript under review'
 
     if is_zh:
-        linklabels = {'paper': '论文 ↗', 'code': '代码 ↗', 'docs': '文档 ↗', 'acceptance': '录用名单 ↗'}
+        linklabels = {'paper': '论文 ↗', 'code': '代码 ↗', 'docs': '文档 ↗', 'data': '数据 ↗', 'acceptance': '录用名单 ↗'}
         view_fig_label = '查看大图 ↗'
         enlarge_label = '放大 ↗'
         close_fig_label = '关闭大图 ×'
@@ -194,7 +194,7 @@ def render_article(k, lang='en'):
         topic_text = topics_zh[k]
         cap_label, cap_full = labels_zh[k]
     else:
-        linklabels = {'paper': 'Paper ↗', 'code': 'Code ↗', 'docs': 'Docs ↗', 'acceptance': 'Acceptance ↗'}
+        linklabels = {'paper': 'Paper ↗', 'code': 'Code ↗', 'docs': 'Docs ↗', 'data': 'Data ↗', 'acceptance': 'Acceptance ↗'}
         view_fig_label = 'View figure ↗'
         enlarge_label = 'Enlarge ↗'
         close_fig_label = 'Close figure ×'
@@ -329,6 +329,7 @@ def build_zh_fragment(style_block, script_block, spatial_zh, network_zh, figures
       <section class="yp-news" aria-label="近期动态">
         <div class="yp-news-head">近期动态</div>
         <ul class="yp-news-list">
+          <li><span class="yp-news-date">12.04</span><span><strong>CoProjNet</strong> 代码、六份教程与配套数据已公开：<a href="https://github.com/yihe-csu/CoProjNet" target="_blank" rel="noopener noreferrer">代码</a> · <a href="https://coprojnet-tutorials.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">文档</a> · <a href="https://doi.org/10.6084/m9.figshare.35214241" target="_blank" rel="noopener noreferrer">数据</a>。</span></li>
           <li><span class="yp-news-date">2026</span><span><strong>SAGE</strong> 发表于 <em>Advanced Science</em> —— 面向空间转录组学的空间感知基因选择与双视图嵌入融合。</span></li>
           <li><span class="yp-news-date">2026</span><span><strong>CoLB</strong> 录用于 <em>ISPA 2026 (ANS Special Session)</em> —— 面向 RDMA 网络的集合通信感知负载均衡。</span></li>
           <li><span class="yp-news-date">2026</span><span><strong>stEDGE</strong> 预印本发布于 <em>bioRxiv</em>，同步开源代码与 ReadTheDocs 教程文档。</span></li>
@@ -355,6 +356,14 @@ def build_zh_fragment(style_block, script_block, spatial_zh, network_zh, figures
       <section class="yp-section" id="yp-software" aria-labelledby="yp-software-title">
         <div class="yp-section-head"><span class="yp-section-number">03</span><div><h2 id="yp-software-title">科研软件</h2><p class="yp-section-note">面向实际研究与分析场景的开源代码包与文档教程。</p></div></div>
         <div class="yp-software-list">
+          <div class="yp-software-row">
+            <a class="yp-software-name" href="https://github.com/yihe-csu/CoProjNet" target="_blank" rel="noopener noreferrer">CoProjNet</a>
+            <div class="yp-software-main">
+              <p class="yp-software-desc">神经元投射预测、空间映射与未测投射靶区的候选细胞定位。</p>
+              <span class="yp-stack-tag">PyTorch · Spatial transcriptomics · ReadTheDocs</span>
+            </div>
+            <div class="yp-software-links"><a href="https://github.com/yihe-csu/CoProjNet" target="_blank" rel="noopener noreferrer">代码 ↗</a><a href="https://coprojnet-tutorials.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">文档 ↗</a><a href="https://doi.org/10.6084/m9.figshare.35214241" target="_blank" rel="noopener noreferrer">数据 ↗</a></div>
+          </div>
           <div class="yp-software-row">
             <a class="yp-software-name" href="https://github.com/yihe-csu/SAGE" target="_blank" rel="noopener noreferrer">SAGE</a>
             <div class="yp-software-main">
