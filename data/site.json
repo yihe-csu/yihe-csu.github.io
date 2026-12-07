@@ -1,0 +1,114 @@
+{
+  "updated": "2026-12-07",
+  "news": [
+    {
+      "date": "12.04",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> code, six tutorials and supporting datasets are now public: <a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">Data</a>.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> 代码、六份教程与配套数据已公开：<a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">代码</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">文档</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">数据</a>。"
+    },
+    {
+      "date": "2026",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-sage\">SAGE</a> published in <em>Advanced Science</em> — spatially aware gene selection and dual-view embedding fusion.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-sage\">SAGE</a> 发表于 <em>Advanced Science</em> —— 面向空间转录组学的空间感知基因选择与双视图嵌入融合。"
+    },
+    {
+      "date": "2026",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-colb\">CoLB</a> accepted at <em>ISPA 2026 (ANS Special Session)</em> — collective-aware load balancing for RDMA networks.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-colb\">CoLB</a> 录用于 <em>ISPA 2026 (ANS Special Session)</em> —— 面向 RDMA 网络的集合通信感知负载均衡。"
+    },
+    {
+      "date": "2026",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-stedge\">stEDGE</a> preprint released on <em>bioRxiv</em> with open-source code and ReadTheDocs tutorials.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-stedge\">stEDGE</a> 预印本发布于 <em>bioRxiv</em>，同步开源代码与 ReadTheDocs 教程文档。"
+    },
+    {
+      "date": "2026",
+      "html_en": "Released Windows AI developer tools: <a class=\"yp-news-jump\" href=\"#yp-tool-agentbar\">AgentBar</a>, <a class=\"yp-news-jump\" href=\"#yp-tool-gravityhud\">GravityHUD</a> and <a class=\"yp-news-jump\" href=\"#yp-tool-codexhud\">CodexHUD</a>.",
+      "html_zh": "开源发布三款 Windows AI 编程效率工具：<a class=\"yp-news-jump\" href=\"#yp-tool-agentbar\">AgentBar</a>、<a class=\"yp-news-jump\" href=\"#yp-tool-gravityhud\">GravityHUD</a> 与 <a class=\"yp-news-jump\" href=\"#yp-tool-codexhud\">CodexHUD</a>。"
+    }
+  ],
+  "software": [
+    {
+      "name": "CoProjNet",
+      "url": "https://github.com/yihe-csu/CoProjNet",
+      "desc_en": "Neuronal projection prediction, spatial mapping and unmeasured-target prioritization.",
+      "desc_zh": "神经元投射预测、空间映射与未测投射靶区的候选细胞定位。",
+      "stack": "PyTorch · Spatial transcriptomics · ReadTheDocs",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/CoProjNet" },
+        { "kind": "docs", "url": "https://coprojnet-tutorials.readthedocs.io/en/latest/" },
+        { "kind": "data", "url": "https://doi.org/10.6084/m9.figshare.35214241" }
+      ]
+    },
+    {
+      "name": "SAGE",
+      "url": "https://github.com/yihe-csu/SAGE",
+      "desc_en": "Spatially aware gene selection and dual-view domain identification.",
+      "desc_zh": "空间感知基因选择与双视图嵌入融合的空间域识别框架。",
+      "stack": "PyTorch · GNN · Spatial Transcriptomics",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/SAGE" }
+      ]
+    },
+    {
+      "name": "stEDGE",
+      "url": "https://github.com/yihe-csu/stEDGE",
+      "desc_en": "Boundary-guided tissue hierarchies and transition interfaces.",
+      "desc_zh": "边界引导的组织层级空间域与过渡界面多尺度重构工具。",
+      "stack": "Python · Scanpy · ReadTheDocs",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/stEDGE" },
+        { "kind": "docs", "url": "https://stedge-tutorials.readthedocs.io/en/latest/" }
+      ]
+    },
+    {
+      "name": "NicheMap",
+      "url": "https://github.com/yihe-csu/NicheMap",
+      "desc_en": "Spatial niche identification and cell-type neighborhood analysis.",
+      "desc_zh": "空间微环境（Spatial Niche）识别与细胞邻域分析工具。",
+      "stack": "Python · Xenium · ReadTheDocs",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/NicheMap" },
+        { "kind": "docs", "url": "https://nichemap-tutorials.readthedocs.io/en/latest/" }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "agentbar",
+      "name": "AgentBar",
+      "label_en": "Taskbar monitor",
+      "label_zh": "TASKBAR · 任务栏监控",
+      "desc_en": "A compact taskbar monitor for Antigravity and Codex, with live quotas and task-status signals.",
+      "desc_zh": "面向 Antigravity 与 Codex 的紧凑型任务栏监控条，实时呈现模型额度与任务状态。",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/AgentBar" },
+        { "kind": "releases", "url": "https://github.com/yihe-csu/AgentBar/releases" }
+      ]
+    },
+    {
+      "id": "gravityhud",
+      "name": "GravityHUD",
+      "label_en": "Antigravity companion",
+      "label_zh": "ANTIGRAVITY · 标题栏 HUD",
+      "desc_en": "A lightweight title-bar HUD for Antigravity, with local quota and usage visibility.",
+      "desc_zh": "面向 Antigravity 的轻量级标题栏 HUD，提供本地额度与用量可视化。",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/GravityHUD" },
+        { "kind": "releases", "url": "https://github.com/yihe-csu/GravityHUD/releases" }
+      ]
+    },
+    {
+      "id": "codexhud",
+      "name": "CodexHUD",
+      "label_en": "Codex companion",
+      "label_zh": "CODEX · 会话监控 HUD",
+      "desc_en": "A native Windows HUD for Codex, with quota tracking and session usage visibility.",
+      "desc_zh": "面向 Codex 的原生 Windows 监控 HUD，支持额度追踪与会话 Token 用量监测。",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/CodexHUD" },
+        { "kind": "releases", "url": "https://github.com/yihe-csu/CodexHUD/releases" }
+      ]
+    }
+  ]
+}

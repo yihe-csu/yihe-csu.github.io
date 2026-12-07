@@ -1,0 +1,272 @@
+{
+  "updated": "2026-12-07",
+  "conferences": [
+    {
+      "id": "ispa2026",
+      "date_key": "2026.12",
+      "date_en": "Dec 27, 2026 – Jan 2, 2027",
+      "date_zh": "2026年12月27日 – 2027年1月2日",
+      "acronym": "ISPA 2026",
+      "full_name_en": "24th IEEE International Symposium on Parallel and Distributed Processing with Applications",
+      "full_name_zh": "第 24 届 IEEE 并行与分布式处理应用国际研讨会",
+      "location_en": "Kuala Lumpur, Malaysia",
+      "location_zh": "马来西亚 · 吉隆坡",
+      "role": "coauthor",
+      "role_en": "Co-author Attendee",
+      "role_zh": "同著参会者",
+      "work": {
+        "short": "CoLB",
+        "href": "#yp-paper-colb",
+        "external": false
+      },
+      "banner": "activities/ispa2026-banner.webp",
+      "banner_alt_en": "ISPA 2026 banner featuring Kuala Lumpur Petronas Twin Towers skyline",
+      "banner_alt_zh": "ISPA 2026 吉隆坡双子塔全景海报",
+      "photos": []
+    },
+    {
+      "id": "bmdmc2025",
+      "date_key": "2025.12",
+      "date_en": "Dec 5–8, 2025",
+      "date_zh": "2025年12月5–8日",
+      "acronym": "BMDMC 2025",
+      "full_name_en": "7th National Conference on Biomedical Data Mining and Computing",
+      "full_name_zh": "第七届全国生物医学数据挖掘与计算学术会议",
+      "location_en": "Xi'an, China",
+      "location_zh": "中国 · 西安",
+      "venue_note_en": "Xi'an Jiaotong University iHarbour",
+      "venue_note_zh": "西安交通大学中国西部科技创新港",
+      "role": "attendee",
+      "role_en": "Attendee",
+      "role_zh": "参会者",
+      "work": null,
+      "banner": "activities/bmdmc2025-banner.webp",
+      "banner_alt_en": "BMDMC 2025 banner featuring Xi'an Bell Tower skyline",
+      "banner_alt_zh": "BMDMC 2025 西安钟楼全景海报",
+      "photos": [
+        {
+          "id": "bmdmc2025-1",
+          "thumb": "activities/bmdmc2025-1.webp",
+          "full": "activities/bmdmc2025-1-full.webp",
+          "pos": "center center",
+          "label_en": "BMDMC 2025 · Main hall backdrop",
+          "label_zh": "BMDMC 2025 · 主会场背板",
+          "caption_en": "On-site at the 7th National Conference on Biomedical Data Mining and Computing, Xi'an Jiaotong University iHarbour.",
+          "caption_zh": "第七届全国生物医学数据挖掘与计算学术会议现场（西安交通大学创新港涵英楼千人报告厅）。"
+        }
+      ]
+    },
+    {
+      "id": "iwqos2024",
+      "date_key": "2024.06",
+      "date_en": "Jun 19–21, 2024",
+      "date_zh": "2024年6月19–21日",
+      "acronym": "IWQoS 2024",
+      "full_name_en": "32nd IEEE/ACM International Symposium on Quality of Service",
+      "full_name_zh": "第 32 届 IEEE/ACM 服务质量国际研讨会",
+      "location_en": "Guangzhou, China",
+      "location_zh": "中国 · 广州",
+      "venue_note_en": "HKUST (Guangzhou)",
+      "venue_note_zh": "香港科技大学（广州）",
+      "role": "presenter",
+      "role_en": "Presenter",
+      "role_zh": "演讲者",
+      "work": {
+        "short": "TaLB",
+        "href": "#yp-paper-talb_iwqos",
+        "external": false
+      },
+      "banner": "activities/iwqos2024-banner.webp",
+      "banner_alt_en": "IWQoS 2024 banner featuring Guangzhou Liede Bridge and Canton Tower",
+      "banner_alt_zh": "IWQoS 2024 广州猎德大桥与广州塔全景海报",
+      "photos": [
+        {
+          "id": "iwqos2024-1",
+          "thumb": "activities/iwqos2024-1.webp",
+          "full": "activities/iwqos2024-1-full.webp",
+          "pos": "center center",
+          "label_en": "IWQoS 2024 · Oral presentation (TaLB)",
+          "label_zh": "IWQoS 2024 · 口头报告现场（TaLB）",
+          "caption_en": "Presenting TaLB during the oral session at IEEE/ACM IWQoS 2024 in Guangzhou.",
+          "caption_zh": "在广州 IEEE/ACM IWQoS 2024 会议现场作 TaLB 口头报告。"
+        },
+        {
+          "id": "iwqos2024-2",
+          "thumb": "activities/iwqos2024-2.webp",
+          "full": "activities/iwqos2024-2-full.webp",
+          "pos": "center 46%",
+          "label_en": "IWQoS 2024 · Podium close-up",
+          "label_zh": "IWQoS 2024 · 讲台报告特写",
+          "caption_en": "Speaking at the podium during the IWQoS 2024 technical session.",
+          "caption_zh": "IWQoS 2024 技术分会场讲台报告瞬间。"
+        },
+        {
+          "id": "iwqos2024-3",
+          "thumb": "activities/iwqos2024-3.webp",
+          "full": "activities/iwqos2024-3-full.webp",
+          "pos": "center 55%",
+          "label_en": "IWQoS 2024 · HKUST (Guangzhou)",
+          "label_zh": "IWQoS 2024 · 香港科技大学（广州）留影",
+          "caption_en": "At The Hong Kong University of Science and Technology (Guangzhou), host venue of IWQoS 2024.",
+          "caption_zh": "IWQoS 2024 承办地香港科技大学（广州）校园留影。"
+        }
+      ]
+    },
+    {
+      "id": "ica3pp2023",
+      "date_key": "2023.10",
+      "date_en": "Oct 20–22, 2023",
+      "date_zh": "2023年10月20–22日",
+      "acronym": "ICA3PP 2023",
+      "full_name_en": "23rd International Conference on Algorithms and Architectures for Parallel Processing",
+      "full_name_zh": "第 23 届并行处理算法与体系结构国际会议",
+      "location_en": "Tianjin, China",
+      "location_zh": "中国 · 天津",
+      "role": "coauthor",
+      "role_en": "Co-author Attendee",
+      "role_zh": "同著参会者",
+      "work": {
+        "short": "DRLB",
+        "href": "https://dl.acm.org/doi/abs/10.1007/978-981-97-0798-0_16",
+        "external": true
+      },
+      "banner": "activities/ica3pp2023-banner.webp",
+      "banner_alt_en": "ICA3PP 2023 banner featuring Tianjin Eye skyline",
+      "banner_alt_zh": "ICA3PP 2023 天津之眼全景海报",
+      "photos": [
+        {
+          "id": "ica3pp2023-1",
+          "thumb": "activities/ica3pp2023-1.webp",
+          "full": "activities/ica3pp2023-1-full.webp",
+          "pos": "center 44%",
+          "label_en": "ICA3PP 2023 · Conference badge",
+          "label_zh": "ICA3PP 2023 · 参会证件",
+          "caption_en": "Attendee badge from ICA3PP 2023 in Tianjin, China.",
+          "caption_zh": "天津 ICA3PP 2023 参会代表证。"
+        },
+        {
+          "id": "ica3pp2023-2",
+          "thumb": "activities/ica3pp2023-2.webp",
+          "full": "activities/ica3pp2023-2-full.webp",
+          "pos": "center center",
+          "label_en": "ICA3PP 2023 · Venue sign-in wall",
+          "label_zh": "ICA3PP 2023 · 会场主题背板",
+          "caption_en": "Main venue backdrop at ICA3PP 2023, Tianjin.",
+          "caption_zh": "ICA3PP 2023 天津主会场主题墙。"
+        }
+      ]
+    },
+    {
+      "id": "icpp2023",
+      "date_key": "2023.08",
+      "date_en": "Aug 7–10, 2023",
+      "date_zh": "2023年8月7–10日",
+      "acronym": "ICPP 2023",
+      "full_name_en": "52nd International Conference on Parallel Processing",
+      "full_name_zh": "第 52 届并行处理国际会议",
+      "location_en": "Salt Lake City, USA",
+      "location_zh": "美国 · 盐湖城",
+      "role": "presenter",
+      "role_en": "Presenter",
+      "role_zh": "演讲者",
+      "work": {
+        "short": "RLB",
+        "href": "#yp-paper-rlb_icpp",
+        "external": false
+      },
+      "banner": "activities/icpp2023-banner.webp",
+      "banner_alt_en": "ICPP 2023 banner featuring Salt Lake City Wasatch Mountains",
+      "banner_alt_zh": "ICPP 2023 盐湖城山脉全景海报",
+      "photos": []
+    }
+  ],
+  "patents": [
+    {
+      "id": "P03",
+      "number": "CN116055404B",
+      "status": "granted",
+      "status_en": "Granted",
+      "status_zh": "已授权",
+      "date_en": "Granted · Feb 2025",
+      "date_zh": "授权 · 2025.02",
+      "title_en": "Load Balancing Method, Apparatus, System, and Medium for Lossless Data Center Networks",
+      "title_zh": "数据中心无损网络中的负载均衡方法、装置、系统及介质",
+      "url": "https://patents.google.com/patent/CN116055404B/en",
+      "related_work": null
+    },
+    {
+      "id": "P02",
+      "number": "CN115002040B",
+      "status": "granted",
+      "status_en": "Granted",
+      "status_zh": "已授权",
+      "date_en": "Granted · Mar 2024",
+      "date_zh": "授权 · 2024.03",
+      "title_en": "Big Data–Based Load Balancing Method and System Aware of Priority Flow Control",
+      "title_zh": "基于大数据的感知优先级流控的负载均衡方法及其系统",
+      "url": "https://patents.google.com/patent/CN115002040B/zh",
+      "related_work": {
+        "short": "CLB",
+        "href": "#yp-paper-clb"
+      }
+    },
+    {
+      "id": "P05",
+      "number": "CN115134308B",
+      "status": "granted",
+      "status_en": "Granted",
+      "status_zh": "已授权",
+      "date_en": "Granted · Nov 2023",
+      "date_zh": "授权 · 2023.11",
+      "title_en": "Method for Avoiding Head-of-Line Blocking through Packet Bouncing in Lossless Data Center Networks",
+      "title_zh": "数据中心无损网络中通过数据包弹跳避免队头阻塞的方法",
+      "url": "https://patents.google.com/patent/CN115134308B/zh",
+      "related_work": null
+    },
+    {
+      "id": "P06",
+      "number": "CN114938350B",
+      "status": "granted",
+      "status_en": "Granted",
+      "status_zh": "已授权",
+      "date_en": "Granted · Aug 2023",
+      "date_zh": "授权 · 2023.08",
+      "title_en": "Congestion-Feedback-Based Data Flow Transmission Control Method in Lossless Data Center Networks",
+      "title_zh": "数据中心无损网络中基于拥塞反馈的数据流传输控制方法",
+      "url": "https://patents.google.com/patent/CN114938350B/zh",
+      "related_work": null
+    },
+    {
+      "id": "P01",
+      "number": "CN115022227B",
+      "status": "granted",
+      "status_en": "Granted",
+      "status_zh": "已授权",
+      "date_en": "Granted · Jul 2023",
+      "date_zh": "授权 · 2023.07",
+      "title_en": "Data Transmission Method and System Based on Recirculation or Rerouting in Data Center Networks",
+      "title_zh": "数据中心网中基于循环或重路由的数据传输方法和系统",
+      "url": "https://patents.google.com/patent/CN115022227B/en",
+      "related_work": {
+        "short": "RLB",
+        "href": "#yp-paper-rlb_ton"
+      }
+    },
+    {
+      "id": "P04",
+      "number": "CN117499316A",
+      "status": "pending",
+      "status_en": "Published · Pending",
+      "status_zh": "已公开 · 实审中",
+      "date_en": "Published · Feb 2024",
+      "date_zh": "公开 · 2024.02",
+      "title_en": "Tensor-Aware Data Transmission Method and System for Deep Neural Network Training",
+      "title_zh": "基于张量感知的深度神经网络训练的数据传输方法及系统",
+      "url": "https://patents.google.com/patent/CN117499316A/zh",
+      "related_work": {
+        "short": "TaLB",
+        "href": "#yp-paper-talb_iwqos"
+      }
+    }
+  ]
+}
