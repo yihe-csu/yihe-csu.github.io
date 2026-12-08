@@ -573,10 +573,14 @@
       const wrap=document.querySelector('[data-gc-wrap]');
       const out=document.querySelector('[data-gc-count]');
       if(wrap&&out&&location.protocol!=='file:'){
-        fetch('https://yihe-csu.goatcounter.com/counter/TOTAL.json')
-          .then(r=>r.ok?r.json():null)
-          .then(d=>{if(d&&d.count){out.textContent=d.count;wrap.hidden=false;}})
-          .catch(()=>{});
+        const parseN=v=>parseInt(String(v||'0').replace(/[^\d]/g,''),10)||0;
+        Promise.all(['TOTAL','%2F','%2Fzh.html'].map(k=>
+          fetch('https://yihe-csu.goatcounter.com/counter/'+k+'.json')
+            .then(r=>r.ok?r.json():null).catch(()=>null)
+        )).then(([tot,en,zh])=>{
+          const n=Math.max(parseN(tot&&tot.count),parseN(en&&en.count)+parseN(zh&&zh.count));
+          if(n>0){out.textContent=n.toLocaleString();wrap.hidden=false;}
+        }).catch(()=>{});
       }
       try{
         const p=new URLSearchParams(location.search);
