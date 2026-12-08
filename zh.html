@@ -562,5 +562,21 @@
 </div>
 
   <script src="./assets/studio.js?v=2c6196b3" defer></script>
+  <script>
+    (()=>{
+      try{
+        const p=new URLSearchParams(location.search);
+        if(p.get('ignore_me')==='1'){localStorage.setItem('skipgc','t');alert('GoatCounter analytics disabled on this browser.');}
+        else if(p.get('ignore_me')==='0'){localStorage.removeItem('skipgc');alert('GoatCounter analytics re-enabled on this browser.');}
+        if(localStorage.getItem('skipgc')==='t')return;
+      }catch{}
+      if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;
+      const s=document.createElement('script');
+      s.async=true;
+      s.dataset.goatcounter='https://yihe-csu.goatcounter.com/count';
+      s.src='https://gc.zgo.at/count.js';
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
