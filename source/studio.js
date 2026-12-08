@@ -22,7 +22,7 @@
   ));
 
   /* ------------------------------------------------------------------------
-     1. Lazy-load paper thumbnails & trigger opening Hero choreography
+     1. Lazy-load paper thumbnails & Studio Opening Choreography Control
      ------------------------------------------------------------------------ */
   root.querySelectorAll('img[data-paper-image]').forEach(img => {
     const f = figures[img.dataset.paperImage];
@@ -32,9 +32,15 @@
     img.src = f.thumb || f.full;
   });
 
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => root.classList.add('is-loaded'));
-  });
+  let introCanvasGather = document.documentElement.classList.contains('yp-intro-active') ? 1 : 0;
+  let introCanvasTarget = introCanvasGather;
+  let replayIntro = null;
+
+  if (!document.documentElement.classList.contains('yp-intro-active')) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.add('is-loaded'));
+    });
+  }
 
   /* ------------------------------------------------------------------------
      2. Sonner-style Toast & Copy with Morphing SVG Checkmark
@@ -284,6 +290,12 @@
       if (nextStuck !== isNavStuck) {
         isNavStuck = nextStuck;
         navWrap.classList.toggle('is-stuck', isNavStuck);
+        const syncNavPill = () => {
+          const activeNav = root.querySelector('.yp-nav a.is-active');
+          if (activeNav) moveNavIndicator(activeNav, true);
+        };
+        requestAnimationFrame(syncNavPill);
+        setTimeout(syncNavPill, 440);
       }
     }
   };
@@ -627,6 +639,7 @@
       }
       t += 0.013;
       morphFactor = lerp(morphFactor, targetMorph, 0.065);
+      introCanvasGather = lerp(introCanvasGather, introCanvasTarget, 0.085);
 
       ctx.clearRect(0, 0, cw, ch);
       const dark = isDarkNow();
@@ -653,6 +666,10 @@
         const drift = lerp(9, 1.5, morphFactor);
         let tx = lerp(n.sx, n.nx, morphFactor) + Math.cos(t * n.speed + n.phase) * drift;
         let ty = lerp(n.sy, n.ny, morphFactor) + Math.sin(t * n.speed * 0.85 + n.phase) * drift;
+        if (introCanvasGather > 0.004) {
+          tx = lerp(tx, cw * 0.5, introCanvasGather * 0.56);
+          ty = lerp(ty, ch * 0.44, introCanvasGather * 0.52);
+        }
 
         if (mouse.active) {
           const mdx = tx - mouse.x, mdy = ty - mouse.y;
@@ -1871,6 +1888,14 @@
       },
       {
         group: i18n.cmdGroupActions,
+        title: i18n.cmdReplayIntro || 'Replay opening choreography',
+        sub: 'FLIP Dock × Swiss Axis',
+        tag: 'Intro',
+        search: 'intro opening choreography replay animation preloader 开场 动画 重播'.toLowerCase(),
+        run: () => { if (replayIntro) replayIntro(); }
+      },
+      {
+        group: i18n.cmdGroupActions,
         title: i18n.cmdSwitchLang,
         sub: i18n.switchLangHref,
         tag: 'Lang',
@@ -1987,6 +2012,12 @@
     const openCmdBtn = event.target.closest('[data-open-cmd]');
     if (openCmdBtn) {
       openCmd();
+      return;
+    }
+
+    const replayBtn = event.target.closest('[data-replay-intro]');
+    if (replayBtn) {
+      if (replayIntro) replayIntro();
       return;
     }
 
@@ -2129,4 +2160,418 @@
     refreshScrollMetrics();
     updateScrollVisuals();
   }, { passive: true });
+
+  /* ------------------------------------------------------------------------
+     12. Studio Opening Choreography (FLIP Entity Dock × Swiss 1px Drafting Axis)
+     ------------------------------------------------------------------------ */
+  (() => {
+    const introEl = root.querySelector('#yp-intro');
+    if (!introEl || isReduced) {
+      document.documentElement.classList.remove('yp-intro-active', 'yp-intro-docking');
+      root.classList.add('is-loaded');
+      return;
+    }
+
+    const curtain = introEl.querySelector('.yp-intro-curtain');
+    const axis = introEl.querySelector('.yp-intro-axis');
+    const mark = introEl.querySelector('.yp-intro-mark');
+    const portraitBox = introEl.querySelector('.yp-intro-portrait');
+    const darkLayer = introEl.querySelector('.yp-intro-img-dark');
+    const lightLayer = introEl.querySelector('.yp-intro-img-light');
+    const shutter = introEl.querySelector('.yp-intro-shutter');
+    const meta = introEl.querySelector('.yp-intro-meta');
+    const skipHint = introEl.querySelector('.yp-intro-skip');
+
+    const targetPortrait = root.querySelector('.yp-portrait-frame');
+    const targetMark = root.querySelector('.yp-wordmark .yp-mark');
+    const targetTopline = root.querySelector('.yp-topline');
+
+    let introRunning = false;
+    let introRunId = 0;
+    let activeAnims = [];
+    let activeTimers = [];
+
+    const clearIntroTimers = () => {
+      activeTimers.forEach(id => clearTimeout(id));
+      activeTimers = [];
+    };
+
+    const cancelIntroAnims = () => {
+      activeAnims.forEach(a => { try { a.cancel(); } catch {} });
+      activeAnims = [];
+    };
+
+    const trackAnim = (anim) => {
+      if (anim) activeAnims.push(anim);
+      return anim;
+    };
+
+    const waitMs = (ms) => new Promise(resolve => {
+      const id = setTimeout(resolve, ms);
+      activeTimers.push(id);
+    });
+
+    const decodeImg = (img) => {
+      if (!img) return Promise.resolve();
+      if (img.complete && img.naturalWidth > 0) {
+        return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise(resolve => {
+        const done = () => resolve();
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    };
+
+    const restoreTargets = () => {
+      if (targetPortrait) targetPortrait.style.visibility = '';
+      if (targetMark) targetMark.style.visibility = '';
+    };
+
+    const finishIntro = (skipped) => {
+      if (!introRunning && !document.documentElement.classList.contains('yp-intro-active')) return;
+      introRunId++;
+      introRunning = false;
+      clearIntroTimers();
+      cancelIntroAnims();
+      restoreTargets();
+
+      introCanvasTarget = 0;
+      if (skipped) introCanvasGather = 0;
+
+      modalOpenCount = Math.max(0, modalOpenCount - 1);
+      document.documentElement.classList.remove('yp-intro-active');
+      root.classList.add('is-loaded');
+
+      // Keep docking stabilization briefly if skipped mid-flight, then clear cleanly
+      const clearDockId = setTimeout(() => {
+        document.documentElement.classList.remove('yp-intro-docking');
+        syncAllThumbs(true);
+        const activeNav = root.querySelector('.yp-nav a.is-active');
+        if (activeNav) moveNavIndicator(activeNav, true);
+        const activeFilt = root.querySelector('.yp-filter-btn[aria-pressed="true"]');
+        if (activeFilt) moveFilterUnderline(activeFilt, true);
+        refreshScrollMetrics();
+        updateScrollVisuals();
+      }, skipped ? 30 : 420);
+      activeTimers.push(clearDockId);
+
+      try { sessionStorage.setItem('yihe_intro_seen', '1'); } catch {}
+    };
+
+    const handleSkip = (e) => {
+      if (!introRunning) return;
+      if (e.type === 'keydown' && !['Escape', ' ', 'Enter'].includes(e.key)) return;
+      e.preventDefault();
+      finishIntro(true);
+    };
+
+    introEl.addEventListener('pointerdown', handleSkip);
+    window.addEventListener('wheel', (e) => {
+      if (introRunning) { e.preventDefault(); finishIntro(true); }
+    }, { passive: false });
+    window.addEventListener('keydown', handleSkip);
+
+    const runIntroSequence = async (isReplay) => {
+      if (introRunning) return;
+      const runId = ++introRunId;
+      introRunning = true;
+      clearIntroTimers();
+      cancelIntroAnims();
+
+      // Ensure top-of-page coordinates for pixel-exact FLIP docking
+      if (isReplay) {
+        stopSmoothScroll();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        updateScrollVisuals(0);
+        root.classList.remove('is-loaded');
+      }
+
+      modalOpenCount++;
+      introCanvasGather = 1;
+      introCanvasTarget = 1;
+
+      document.documentElement.classList.add('yp-intro-active', 'yp-intro-docking');
+      if (targetPortrait) targetPortrait.style.visibility = 'hidden';
+      if (targetMark) targetMark.style.visibility = 'hidden';
+
+      // Reset intro layer base styles cleanly before animating
+      if (curtain) { curtain.style.opacity = '1'; curtain.style.clipPath = 'inset(0 0 0% 0)'; }
+      if (axis) { axis.style.opacity = '1'; axis.style.transform = 'scaleX(0)'; }
+      if (mark) { mark.style.opacity = '0'; mark.style.transform = 'scale(0.4)'; }
+      if (portraitBox) {
+        portraitBox.style.opacity = '0';
+        portraitBox.style.transform = 'translate3d(0,0,0) scale(1.06)';
+        portraitBox.style.clipPath = 'inset(14% 0 14% 0 round 14px)';
+      }
+      if (darkLayer) darkLayer.style.opacity = '';
+      if (meta) { meta.style.opacity = '0'; meta.style.transform = 'translate3d(-50%,10px,0)'; }
+      if (skipHint) skipHint.style.opacity = '0';
+
+      // Force synchronous layout so Web Animations start from clean state
+      introEl.getBoundingClientRect();
+
+      const EXPO_IO = 'cubic-bezier(0.76, 0, 0.24, 1)';
+      const EXPO_OUT = 'cubic-bezier(0.16, 1, 0.3, 1)';
+
+      // BEAT 1 (0ms – 420ms): Swiss 1px Drafting Axis + Viewfinder Portrait + Optical Dual-Theme Glimpse
+      if (axis) {
+        trackAnim(axis.animate(
+          [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+          { duration: 360, easing: EXPO_IO, fill: 'forwards' }
+        ));
+      }
+      if (portraitBox) {
+        trackAnim(portraitBox.animate(
+          [
+            { opacity: 0, clipPath: 'inset(16% 0 16% 0 round 14px)', transform: 'translate3d(0,0,0) scale(1.07)' },
+            { opacity: 1, clipPath: 'inset(0% 0 0% 0 round 14px)', transform: 'translate3d(0,0,0) scale(1)' }
+          ],
+          { duration: 340, delay: 40, easing: EXPO_OUT, fill: 'forwards' }
+        ));
+      }
+      if (mark) {
+        trackAnim(mark.animate(
+          [
+            { opacity: 0, transform: 'scale(0.35)' },
+            { opacity: 1, transform: 'scale(1)' }
+          ],
+          { duration: 280, delay: 110, easing: EXPO_OUT, fill: 'forwards' }
+        ));
+      }
+      if (meta) {
+        trackAnim(meta.animate(
+          [
+            { opacity: 0, transform: 'translate3d(-50%,10px,0)' },
+            { opacity: 1, transform: 'translate3d(-50%,0,0)' }
+          ],
+          { duration: 320, delay: 120, easing: EXPO_OUT, fill: 'forwards' }
+        ));
+      }
+      if (skipHint) {
+        trackAnim(skipHint.animate(
+          [{ opacity: 0 }, { opacity: 0.58 }],
+          { duration: 300, delay: 220, easing: 'ease-out', fill: 'forwards' }
+        ));
+      }
+
+      // Signature 110ms Dual-Portrait Optical Glimpse (foreshadows the Sekiro Light/Dark portrait easter egg)
+      const darkNow = isCurrentlyDark();
+      if (darkLayer) {
+        const baseOp = darkNow ? 1 : 0;
+        const flashOp = darkNow ? 0.14 : 0.86;
+        trackAnim(darkLayer.animate(
+          [
+            { opacity: baseOp },
+            { opacity: flashOp, offset: 0.36 },
+            { opacity: flashOp, offset: 0.62 },
+            { opacity: baseOp }
+          ],
+          { duration: 150, delay: 220, easing: 'ease-in-out', fill: 'none' }
+        ));
+      }
+      if (shutter) {
+        trackAnim(shutter.animate(
+          [
+            { opacity: 0, transform: 'translate3d(-115%,0,0)' },
+            { opacity: 0.85, transform: 'translate3d(0%,0,0)', offset: 0.5 },
+            { opacity: 0, transform: 'translate3d(115%,0,0)' }
+          ],
+          { duration: 220, delay: 195, easing: 'ease-in-out', fill: 'none' }
+        ));
+      }
+
+      // Gate Beat 2 on real font + dual-portrait decode (min 410ms, max 950ms so never stalls)
+      const assetsReady = Promise.all([
+        document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve(),
+        decodeImg(lightLayer),
+        decodeImg(darkLayer)
+      ]);
+      await Promise.all([
+        waitMs(410),
+        Promise.race([assetsReady, waitMs(950)])
+      ]);
+
+      if (runId !== introRunId || !introRunning) return;
+
+      // BEAT 2 (~410ms – 990ms): True Dual-Entity FLIP Dock + Axis-to-Header Dock + Canvas Bloom
+      const pStart = portraitBox ? portraitBox.getBoundingClientRect() : null;
+      const pEnd = targetPortrait ? targetPortrait.getBoundingClientRect() : null;
+      const mStart = mark ? mark.getBoundingClientRect() : null;
+      const mEnd = targetMark ? targetMark.getBoundingClientRect() : null;
+      const aStart = axis ? axis.getBoundingClientRect() : null;
+      const tEnd = targetTopline ? targetTopline.getBoundingClientRect() : null;
+
+      const FLIP_DUR = 580;
+
+      // 1. Portrait FLIP flight to real .yp-portrait-frame slot
+      if (portraitBox && pStart && pEnd && pStart.width > 0 && pEnd.width > 0) {
+        const dx = (pEnd.left + pEnd.width / 2) - (pStart.left + pStart.width / 2);
+        const dy = (pEnd.top + pEnd.height / 2) - (pStart.top + pStart.height / 2);
+        const sx = pEnd.width / pStart.width;
+        const sy = pEnd.height / pStart.height;
+        trackAnim(portraitBox.animate(
+          [
+            { transform: 'translate3d(0,0,0) scale(1)', boxShadow: '0 24px 64px rgba(16,24,38,0.16)' },
+            { transform: `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) scale(${sx.toFixed(4)},${sy.toFixed(4)})`, boxShadow: '0 10px 28px rgba(16,24,38,0.10)' }
+          ],
+          { duration: FLIP_DUR, easing: EXPO_IO, fill: 'forwards' }
+        ));
+      }
+
+      // 2. Brand Cobalt Mark FLIP flight to real .yp-wordmark .yp-mark slot
+      if (mark && mStart && mEnd && mStart.width > 0) {
+        const mdx = (mEnd.left + mEnd.width / 2) - (mStart.left + mStart.width / 2);
+        const mdy = (mEnd.top + mEnd.height / 2) - (mStart.top + mStart.height / 2);
+        trackAnim(mark.animate(
+          [
+            { transform: 'translate3d(0,0,0) scale(1)' },
+            { transform: `translate3d(${mdx.toFixed(2)}px,${mdy.toFixed(2)}px,0) scale(1)` }
+          ],
+          { duration: FLIP_DUR, easing: EXPO_IO, fill: 'forwards' }
+        ));
+      }
+
+      // 3. Swiss 1px Drafting Axis glides upward to dock flush with .yp-topline bottom hairline
+      if (axis && aStart && tEnd && aStart.width > 0) {
+        const ady = tEnd.bottom - aStart.top;
+        const asx = tEnd.width / aStart.width;
+        trackAnim(axis.animate(
+          [
+            { transform: 'translate3d(0,0,0) scaleX(1)', opacity: 1 },
+            { transform: `translate3d(0,${ady.toFixed(2)}px,0) scaleX(${asx.toFixed(4)})`, opacity: 0.9 }
+          ],
+          { duration: FLIP_DUR, easing: EXPO_IO, fill: 'forwards' }
+        ));
+      }
+
+      // 4. Dismiss metadata & skip hint crisply, lift Swiss curtain upward
+      if (meta) {
+        trackAnim(meta.animate(
+          [
+            { opacity: 1, transform: 'translate3d(-50%,0,0)' },
+            { opacity: 0, transform: 'translate3d(-50%,-8px,0)' }
+          ],
+          { duration: 200, easing: 'ease-in', fill: 'forwards' }
+        ));
+      }
+      if (skipHint) {
+        trackAnim(skipHint.animate(
+          [{ opacity: 0.58 }, { opacity: 0 }],
+          { duration: 160, easing: 'ease-in', fill: 'forwards' }
+        ));
+      }
+      if (curtain) {
+        trackAnim(curtain.animate(
+          [
+            { clipPath: 'inset(0 0 0% 0)' },
+            { clipPath: 'inset(0 0 100% 0)' }
+          ],
+          { duration: 540, delay: 30, easing: EXPO_IO, fill: 'forwards' }
+        ));
+      }
+
+      // 5. Release Hero Canvas nodes to bloom outward into left/right architectural wings
+      const bloomId = setTimeout(() => {
+        if (runId !== introRunId) return;
+        introCanvasTarget = 0;
+      }, 120);
+      activeTimers.push(bloomId);
+
+      // BEAT 3: Stagger in Hero editorial typography while portrait sweeps into top-right slot
+      const revealId = setTimeout(() => {
+        if (runId !== introRunId) return;
+        root.classList.add('is-loaded');
+      }, 240);
+      activeTimers.push(revealId);
+
+      // Exact landing frame handoff (580ms): swap visibility cleanly & unlock inertial scroll
+      await waitMs(FLIP_DUR);
+      if (runId !== introRunId || !introRunning) return;
+
+      restoreTargets();
+      if (targetPortrait) {
+        targetPortrait.animate(
+          [{ transform: 'scale(1.012)' }, { transform: 'scale(1)' }],
+          { duration: 260, easing: EXPO_OUT }
+        );
+      }
+      finishIntro(false);
+    };
+
+    replayIntro = () => {
+      if (isReduced) return;
+      runIntroSequence(true);
+    };
+
+    if (document.documentElement.classList.contains('yp-intro-active')) {
+      runIntroSequence(false);
+    }
+  })();
+
+  /* ------------------------------------------------------------------------
+     13. Studio Colophon Live Clock (Changsha, CN · Asia/Shanghai · UTC+8)
+     ------------------------------------------------------------------------ */
+  (() => {
+    const clockEl = root.querySelector('[data-live-clock]');
+    if (!clockEl) return;
+    let clockVisible = false;
+    let clockTimer = null;
+
+    const fmt = (() => {
+      try {
+        return new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Shanghai',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+      } catch {
+        return null;
+      }
+    })();
+
+    const renderClock = () => {
+      const now = new Date();
+      if (fmt) {
+        clockEl.textContent = fmt.format(now);
+      } else {
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const cst = new Date(utcMs + 8 * 3600000);
+        const pad = (n) => String(n).padStart(2, '0');
+        clockEl.textContent = `${pad(cst.getHours())}:${pad(cst.getMinutes())}:${pad(cst.getSeconds())}`;
+      }
+    };
+
+    const scheduleClock = () => {
+      clearTimeout(clockTimer);
+      clockTimer = null;
+      if (!clockVisible || document.hidden) return;
+      renderClock();
+      const delay = 1000 - (Date.now() % 1000) + 15;
+      clockTimer = setTimeout(scheduleClock, delay);
+    };
+
+    renderClock();
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(entries => {
+        clockVisible = entries[0].isIntersecting;
+        if (clockVisible && !document.hidden) scheduleClock();
+        else { clearTimeout(clockTimer); clockTimer = null; }
+      }, { threshold: 0.01 });
+      obs.observe(clockEl);
+    } else {
+      clockVisible = true;
+      scheduleClock();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        clearTimeout(clockTimer);
+        clockTimer = null;
+      } else if (clockVisible) {
+        scheduleClock();
+      }
+    });
+  })();
 })();

@@ -139,6 +139,7 @@ i18n_en = {
     'cmdThemeDark': 'Switch to Dark studio theme',
     'cmdThemeLight': 'Switch to Light editorial theme',
     'cmdMorphField': 'Morph Hero topology canvas',
+    'cmdReplayIntro': 'Replay opening choreography',
     'cmdSwitchLang': 'Switch to Chinese (中文版)',
     'switchLangHref': './zh.html',
     'cmdEmpty': 'No matching papers, tools or commands.',
@@ -169,6 +170,7 @@ i18n_zh = {
     'cmdThemeDark': '切换至深色工作室主题',
     'cmdThemeLight': '切换至浅色纸感主题',
     'cmdMorphField': '切换首屏动态拓扑场',
+    'cmdReplayIntro': '重播首屏 UI 联动开场',
     'cmdSwitchLang': '切换至英文版 (English)',
     'switchLangHref': './index.html',
     'cmdEmpty': '未找到匹配的论文、软件或快捷命令。',
@@ -581,6 +583,23 @@ def build_zh_fragment(studio_css, studio_js, spatial_zh, network_zh, figures_zh,
   <div class="yp-scroll-progress" aria-hidden="true"><div class="yp-scroll-progress-bar"></div></div>
   <div class="yp-grain" aria-hidden="true"></div>
 
+  <!-- Studio Opening Choreography (FLIP Entity Dock × Swiss 1px Drafting Axis) -->
+  <div class="yp-intro" id="yp-intro" aria-hidden="true">
+    <div class="yp-intro-curtain"></div>
+    <div class="yp-intro-axis"></div>
+    <span class="yp-intro-mark"></span>
+    <div class="yp-intro-portrait">
+      <img class="yp-intro-img yp-intro-img-light" src="{portrait_src}" alt="" width="156" height="156" decoding="async">
+      <img class="yp-intro-img yp-intro-img-dark" src="{portrait_dark_src}" alt="" width="156" height="156" decoding="async">
+      <span class="yp-intro-shutter"></span>
+    </div>
+    <div class="yp-intro-meta">
+      <span class="yp-intro-code">YIHE-CSU · 学术主页</span>
+      <span class="yp-intro-sub">空间转录组 × RDMA 网络系统</span>
+    </div>
+    <span class="yp-intro-skip">点击或滚动跳过</span>
+  </div>
+
   <div class="yp-ambient" aria-hidden="true">
     <div class="yp-ambient-glow"></div>
     <canvas class="yp-hero-canvas"></canvas>
@@ -610,7 +629,7 @@ def build_zh_fragment(studio_css, studio_js, spatial_zh, network_zh, figures_zh,
   <div class="yp-stage">
     <header>
       <div class="yp-topline yp-hero-reveal" style="--d:20ms">
-        <div class="yp-wordmark"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / 学术主页</div>
+        <button type="button" class="yp-wordmark" data-replay-intro data-cursor="重播开场" title="点击重播开场联动动画"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / 学术主页</button>
         <div class="yp-top-controls">
           <button type="button" class="yp-cmd-trigger" data-open-cmd data-magnetic data-cursor="快速检索" aria-label="打开命令面板">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -695,26 +714,30 @@ def build_zh_fragment(studio_css, studio_js, spatial_zh, network_zh, figures_zh,
           </div>
         </aside>
       </div>
-
-      <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
-        <nav class="yp-nav" aria-label="栏目导航">
-          <div class="yp-nav-links">
-            <span class="yp-nav-indicator" aria-hidden="true"></span>
-            <a href="#yp-spatial"><span>01</span>空间组学</a>
-            <a href="#yp-networks"><span>02</span>数据中心网络</a>
-            <a href="#yp-software"><span>03</span>科研软件</a>
-            <a href="#yp-tools"><span>04</span>AI 开发工具</a>
-            <a href="#yp-activities"><span>05</span>学术与专利</a>
-          </div>
-          <div class="yp-nav-quick">
-            <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="打开命令面板">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span class="yp-kbd">⌘K</span>
-            </button>
-          </div>
-        </nav>
-      </div>
     </header>
+
+    <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
+      <nav class="yp-nav" aria-label="栏目导航">
+        <button type="button" class="yp-nav-brand" data-btt aria-label="回到顶部" title="回到顶部">
+          <span class="yp-nav-brand-dot" aria-hidden="true"></span>
+          <span>何熠</span>
+        </button>
+        <div class="yp-nav-links">
+          <span class="yp-nav-indicator" aria-hidden="true"></span>
+          <a href="#yp-spatial"><span>01</span>空间组学</a>
+          <a href="#yp-networks"><span>02</span>数据中心网络</a>
+          <a href="#yp-software"><span>03</span>科研软件</a>
+          <a href="#yp-tools"><span>04</span>AI 开发工具</a>
+          <a href="#yp-activities"><span>05</span>学术与专利</a>
+        </div>
+        <div class="yp-nav-quick">
+          <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="打开命令面板">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="yp-kbd">⌘K</span>
+          </button>
+        </div>
+      </nav>
+    </div>
 
     <main>
       <section class="yp-news" data-reveal aria-label="近期动态">
@@ -773,9 +796,24 @@ def build_zh_fragment(studio_css, studio_js, spatial_zh, network_zh, figures_zh,
       </section>
     </main>
 
-    <footer class="yp-footer">
-      <span>何熠 · 中南大学</span>
-      <span>学术主页 · <a href="./index.html">English</a> · <a href="#yp-spatial">回到顶部 <span class="yp-arrow up" aria-hidden="true">↑</span></a></span>
+    <footer class="yp-footer" aria-label="页尾状态与快捷入口">
+      <div class="yp-colophon-loc">
+        <span class="yp-clock-dot" aria-hidden="true"></span>
+        <span>中国 · 长沙</span>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <time class="yp-live-clock" data-live-clock>--:--:--</time>
+        <span class="yp-colophon-tz">UTC+8</span>
+      </div>
+      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 篇论文 · 6 项专利</div>
+      <div class="yp-colophon-actions">
+        <button type="button" class="yp-footer-btn" data-open-cmd>⌘K 检索</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-replay-intro>重播开场</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <a href="./index.html" hreflang="en" lang="en">English</a>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-btt>回顶 <span class="yp-arrow up" aria-hidden="true">↑</span></button>
+      </div>
     </footer>
   </div>
 

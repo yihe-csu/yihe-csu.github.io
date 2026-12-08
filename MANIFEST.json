@@ -514,13 +514,13 @@
     },
     {
       "path": "assets/studio.css",
-      "bytes": 88372,
-      "sha256": "b3fc0bf5bfe303a81bfb695812ab22d0251da5d13b5121aa3ece03d0ab473376"
+      "bytes": 95722,
+      "sha256": "445f31f34e224bad51e2c07fc2696983ee34dca985f4746f25ad25ab41b8583f"
     },
     {
       "path": "assets/studio.js",
-      "bytes": 80170,
-      "sha256": "16360f50efb00b3072d5060f3061f865b0ea2263992a76ce4e5cd77316b70c38"
+      "bytes": 96866,
+      "sha256": "60ed0d4f06f8a39ca3130419f850bb0c71c60862541497ba14cc456052b5ddbf"
     },
     {
       "path": "assets/talb_iwqos-full.webp",
@@ -564,8 +564,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 87915,
-      "sha256": "d0d85bddc6fb711599b1049fc7ac018ab827b6b12a83696af97427ecba441d48"
+      "bytes": 90487,
+      "sha256": "c10962354d1f638b598e175097342d614546cdc8cab5d4e438de5ebde27256d7"
     },
     {
       "path": "README.md",
@@ -574,33 +574,33 @@
     },
     {
       "path": "scripts/build_profile.py",
-      "bytes": 57373,
-      "sha256": "10f66ec3f9714167bcd817822146e5371bc0e92d7da5142e5f2142e699dd1e15"
+      "bytes": 59526,
+      "sha256": "9475bd4995455253866f8dc2b5fe0c4af073cafbcd7309620d961fe1a7005a0c"
     },
     {
       "path": "source/page-shell.html",
-      "bytes": 3683,
-      "sha256": "8204ea69338d23084ebc68a699f5206a69ad9fed97afef322636227a085547af"
+      "bytes": 4160,
+      "sha256": "8f9785b320477341cf31e0c99b3c092f4828b2d488a438d5b27fdc81264178b7"
     },
     {
       "path": "source/profile-template.html",
-      "bytes": 19040,
-      "sha256": "fdff3ed071ce06c12bd7aca6e6e6d244d061a98d0804c3384d80ba64fc60b4c1"
+      "bytes": 21088,
+      "sha256": "d61363a9bc2aed4df558fee4d2d9b10da60ea257b3a08eafa08025fd65aaafb3"
     },
     {
       "path": "source/studio.css",
-      "bytes": 94820,
-      "sha256": "a34b8e6f0c8ce319742ae28ac2e14d7e095178103c45ad45866a89ad841da49d"
+      "bytes": 102924,
+      "sha256": "ba63396e75b2fdc9edeee45168180756921dbbbf56de2d176e90896adbae8f23"
     },
     {
       "path": "source/studio.js",
-      "bytes": 80170,
-      "sha256": "16360f50efb00b3072d5060f3061f865b0ea2263992a76ce4e5cd77316b70c38"
+      "bytes": 96866,
+      "sha256": "60ed0d4f06f8a39ca3130419f850bb0c71c60862541497ba14cc456052b5ddbf"
     },
     {
       "path": "zh.html",
-      "bytes": 87292,
-      "sha256": "146bde2495a7ed35bda0179a2b53395b39d7b03e4ea020ed49a7f0fe3e355cc0"
+      "bytes": 89879,
+      "sha256": "f8488102fcabd03e5520f0398218d2951ce2f259c38630adc555731292ac4e99"
     }
   ]
 }

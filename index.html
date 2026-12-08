@@ -56,8 +56,16 @@
           document.documentElement.dataset.theme=saved;
         }
       }catch{}
-      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(!reduced){
         document.documentElement.classList.add('yp-motion-ready');
+        try{
+          const force=new URLSearchParams(location.search).get('intro')==='1';
+          const seen=sessionStorage.getItem('yihe_intro_seen')==='1';
+          if(force||(!seen&&!location.hash)){
+            document.documentElement.classList.add('yp-intro-active');
+          }
+        }catch{}
       }
     })();
   </script>
@@ -67,14 +75,33 @@
     html[data-theme="light"]{color-scheme:light}
     html[data-theme="dark"]{color-scheme:dark}
     body{margin:0;background:light-dark(#f5f4ef,#080c12);color:light-dark(#101826,#eef2f9);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+    html.yp-intro-active,html.yp-intro-active body{overflow:hidden}
   </style>
-  <link rel="stylesheet" href="./assets/studio.css?v=b3fc0bf5">
+  <noscript><style>.yp-intro{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="./assets/studio.css?v=445f31f3">
 </head>
 <body>
 <div id="yihe-academic-preview" data-theme="auto" data-lang="en" data-field-mode="spatial" aria-label="Yi He academic profile">
 
   <div class="yp-scroll-progress" aria-hidden="true"><div class="yp-scroll-progress-bar"></div></div>
   <div class="yp-grain" aria-hidden="true"></div>
+
+  <!-- Studio Opening Choreography (FLIP Entity Dock × Swiss 1px Drafting Axis) -->
+  <div class="yp-intro" id="yp-intro" aria-hidden="true">
+    <div class="yp-intro-curtain"></div>
+    <div class="yp-intro-axis"></div>
+    <span class="yp-intro-mark"></span>
+    <div class="yp-intro-portrait">
+      <img class="yp-intro-img yp-intro-img-light" src="./assets/portrait.webp" alt="" width="156" height="156" decoding="async">
+      <img class="yp-intro-img yp-intro-img-dark" src="./assets/portrait-dark.webp" alt="" width="156" height="156" decoding="async">
+      <span class="yp-intro-shutter"></span>
+    </div>
+    <div class="yp-intro-meta">
+      <span class="yp-intro-code">YIHE-CSU · RESEARCH PROFILE</span>
+      <span class="yp-intro-sub">SPATIAL OMICS × RDMA SYSTEMS</span>
+    </div>
+    <span class="yp-intro-skip">Click or scroll to skip</span>
+  </div>
 
   <div class="yp-ambient" aria-hidden="true">
     <div class="yp-ambient-glow"></div>
@@ -105,7 +132,7 @@
   <div class="yp-stage">
     <header>
       <div class="yp-topline yp-hero-reveal" style="--d:20ms">
-        <div class="yp-wordmark"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / research profile</div>
+        <button type="button" class="yp-wordmark" data-replay-intro data-cursor="REPLAY" title="Replay opening choreography"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / research profile</button>
         <div class="yp-top-controls">
           <button type="button" class="yp-cmd-trigger" data-open-cmd data-magnetic data-cursor="SEARCH" aria-label="Open command palette">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -193,26 +220,30 @@
           </div>
         </aside>
       </div>
-
-      <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
-        <nav class="yp-nav" aria-label="Research profile sections">
-          <div class="yp-nav-links">
-            <span class="yp-nav-indicator" aria-hidden="true"></span>
-            <a href="#yp-spatial"><span>01</span>Spatial omics</a>
-            <a href="#yp-networks"><span>02</span>Datacenter networks</a>
-            <a href="#yp-software"><span>03</span>Research software</a>
-            <a href="#yp-tools"><span>04</span>Developer tools</a>
-            <a href="#yp-activities"><span>05</span>Activities &amp; patents</a>
-          </div>
-          <div class="yp-nav-quick">
-            <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="Open command palette">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span class="yp-kbd">⌘K</span>
-            </button>
-          </div>
-        </nav>
-      </div>
     </header>
+
+    <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
+      <nav class="yp-nav" aria-label="Research profile sections">
+        <button type="button" class="yp-nav-brand" data-btt aria-label="Back to top" title="Back to top">
+          <span class="yp-nav-brand-dot" aria-hidden="true"></span>
+          <span>Yi He</span>
+        </button>
+        <div class="yp-nav-links">
+          <span class="yp-nav-indicator" aria-hidden="true"></span>
+          <a href="#yp-spatial"><span>01</span>Spatial omics</a>
+          <a href="#yp-networks"><span>02</span>Datacenter networks</a>
+          <a href="#yp-software"><span>03</span>Research software</a>
+          <a href="#yp-tools"><span>04</span>Developer tools</a>
+          <a href="#yp-activities"><span>05</span>Activities &amp; patents</a>
+        </div>
+        <div class="yp-nav-quick">
+          <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="Open command palette">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="yp-kbd">⌘K</span>
+          </button>
+        </div>
+      </nav>
+    </div>
 
     <main>
       <section class="yp-news" data-reveal aria-label="Recent updates">
@@ -440,9 +471,24 @@
       </section>
     </main>
 
-    <footer class="yp-footer">
-      <span>Yi He · Central South University</span>
-      <span>Research profile · <a href="#yp-spatial">Back to research <span class="yp-arrow up" aria-hidden="true">↑</span></a></span>
+    <footer class="yp-footer" aria-label="Colophon and local status">
+      <div class="yp-colophon-loc">
+        <span class="yp-clock-dot" aria-hidden="true"></span>
+        <span>Changsha, CN</span>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <time class="yp-live-clock" data-live-clock>--:--:--</time>
+        <span class="yp-colophon-tz">UTC+8</span>
+      </div>
+      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 Works · 6 Patents</div>
+      <div class="yp-colophon-actions">
+        <button type="button" class="yp-footer-btn" data-open-cmd>⌘K Index</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-replay-intro>Replay</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <a href="./zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-btt>Top <span class="yp-arrow up" aria-hidden="true">↑</span></button>
+      </div>
     </footer>
   </div>
 
@@ -518,9 +564,9 @@
   <script type="application/json" id="yp-figure-data">{"sage":{"label":"SAGE · method overview","alt":"Full SAGE framework: gene selection, dual-view embedding and downstream analysis.","caption":"Full SAGE framework: gene selection, dual-view embedding and downstream analysis.","thumb":"./assets/sage.webp","full":"./assets/sage-full.webp"},"stedge":{"label":"stEDGE · method overview","alt":"Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules.","caption":"Thumbnail shows the intact overview panel. Enlarged view shows the complete framework and supporting modules.","thumb":"./assets/stedge.webp","full":"./assets/stedge-full.webp"},"coprojnet":{"label":"CoProjNet · model architecture","alt":"Thumbnail shows the model architecture. Enlarged view includes downstream projection applications.","caption":"Thumbnail shows the model architecture. Enlarged view includes downstream projection applications.","thumb":"./assets/coprojnet.webp","full":"./assets/coprojnet-full.webp"},"clb":{"label":"CLB · routing framework","alt":"Route classification and forwarding in the PFC-aware coflow load balancing framework.","caption":"Route classification and forwarding in the PFC-aware coflow load balancing framework.","thumb":"./assets/clb.webp","full":"./assets/clb-full.webp"},"rlb_icpp":{"label":"RLB · conference framework","alt":"PFC prediction and rerouting modules in the ICPP conference version.","caption":"PFC prediction and rerouting modules in the ICPP conference version.","thumb":"./assets/rlb_icpp.webp","full":"./assets/rlb_icpp-full.webp"},"rlb_ton":{"label":"RLB · in-network recirculation","alt":"In-network packet recirculation and forwarding decisions in the journal extension.","caption":"In-network packet recirculation and forwarding decisions in the journal extension.","thumb":"./assets/rlb_ton.webp","full":"./assets/rlb_ton-full.webp"},"talb_iwqos":{"label":"TaLB · tensor-aware forwarding","alt":"Tensor priority parsing, congestion estimation and forwarding in the IWQoS version.","caption":"Tensor priority parsing, congestion estimation and forwarding in the IWQoS version.","thumb":"./assets/talb_iwqos.webp","full":"./assets/talb_iwqos-full.webp"},"talb_ton":{"label":"TaLB · bandwidth allocation","alt":"The extended framework includes BRT-driven bandwidth allocation.","caption":"The extended framework includes BRT-driven bandwidth allocation.","thumb":"./assets/talb_ton.webp","full":"./assets/talb_ton-full.webp"},"quietpath":{"label":"QuietPath · exposure control","alt":"Budgeted path exposure, emergence of a straggler path and sticky isolation.","caption":"Budgeted path exposure, emergence of a straggler path and sticky isolation.","thumb":"./assets/quietpath.webp","full":"./assets/quietpath-full.webp"},"iterapred":{"label":"IteraPred · overall framework","alt":"Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying.","caption":"Overall framework integrating phase-aware prioritization, loss budgeting and prediction-guided weighted spraying.","thumb":"./assets/iterapred.webp","full":"./assets/iterapred-full.webp"},"stepstagger":{"label":"StepStagger · sender-side shaping","alt":"Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection.","caption":"Sender-side control at collective launch and a comparison of synchronized bursts with smoothed injection.","thumb":"./assets/stepstagger.webp","full":"./assets/stepstagger-full.webp"},"colb":{"label":"CoLB · initial-path assignment","alt":"Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript.","caption":"Original workflow figure, Fig. 3 on page 3 of the supplied CoLB manuscript.","thumb":"./assets/colb.webp","full":"./assets/colb-full.webp"}}</script>
   <script type="application/json" id="yp-gallery-data">{"ispa2026-banner":{"label":"ISPA 2026 · Kuala Lumpur, Malaysia","alt":"ISPA 2026 banner featuring Kuala Lumpur Petronas Twin Towers skyline","caption":"24th IEEE International Symposium on Parallel and Distributed Processing with Applications · Dec 27, 2026 – Jan 2, 2027 · Kuala Lumpur, Malaysia","full":"./assets/activities/ispa2026-banner.webp"},"bmdmc2025-banner":{"label":"BMDMC 2025 · Xi'an, China","alt":"BMDMC 2025 banner featuring Xi'an Bell Tower skyline","caption":"7th National Conference on Biomedical Data Mining and Computing · Dec 5–8, 2025 · Xi'an, China","full":"./assets/activities/bmdmc2025-banner.webp"},"bmdmc2025-1":{"label":"BMDMC 2025 · Main hall backdrop","alt":"On-site at the 7th National Conference on Biomedical Data Mining and Computing, Xi'an Jiaotong University iHarbour.","caption":"On-site at the 7th National Conference on Biomedical Data Mining and Computing, Xi'an Jiaotong University iHarbour.","full":"./assets/activities/bmdmc2025-1-full.webp"},"iwqos2024-banner":{"label":"IWQoS 2024 · Guangzhou, China","alt":"IWQoS 2024 banner featuring Guangzhou Liede Bridge and Canton Tower","caption":"32nd IEEE/ACM International Symposium on Quality of Service · Jun 19–21, 2024 · Guangzhou, China","full":"./assets/activities/iwqos2024-banner.webp"},"iwqos2024-1":{"label":"IWQoS 2024 · Oral presentation (TaLB)","alt":"Presenting TaLB during the oral session at IEEE/ACM IWQoS 2024 in Guangzhou.","caption":"Presenting TaLB during the oral session at IEEE/ACM IWQoS 2024 in Guangzhou.","full":"./assets/activities/iwqos2024-1-full.webp"},"iwqos2024-2":{"label":"IWQoS 2024 · Podium close-up","alt":"Speaking at the podium during the IWQoS 2024 technical session.","caption":"Speaking at the podium during the IWQoS 2024 technical session.","full":"./assets/activities/iwqos2024-2-full.webp"},"iwqos2024-3":{"label":"IWQoS 2024 · HKUST (Guangzhou)","alt":"At The Hong Kong University of Science and Technology (Guangzhou), host venue of IWQoS 2024.","caption":"At The Hong Kong University of Science and Technology (Guangzhou), host venue of IWQoS 2024.","full":"./assets/activities/iwqos2024-3-full.webp"},"ica3pp2023-banner":{"label":"ICA3PP 2023 · Tianjin, China","alt":"ICA3PP 2023 banner featuring Tianjin Eye skyline","caption":"23rd International Conference on Algorithms and Architectures for Parallel Processing · Oct 20–22, 2023 · Tianjin, China","full":"./assets/activities/ica3pp2023-banner.webp"},"ica3pp2023-1":{"label":"ICA3PP 2023 · Conference badge","alt":"Attendee badge from ICA3PP 2023 in Tianjin, China.","caption":"Attendee badge from ICA3PP 2023 in Tianjin, China.","full":"./assets/activities/ica3pp2023-1-full.webp"},"ica3pp2023-2":{"label":"ICA3PP 2023 · Venue sign-in wall","alt":"Main venue backdrop at ICA3PP 2023, Tianjin.","caption":"Main venue backdrop at ICA3PP 2023, Tianjin.","full":"./assets/activities/ica3pp2023-2-full.webp"},"icpp2023-banner":{"label":"ICPP 2023 · Salt Lake City, USA","alt":"ICPP 2023 banner featuring Salt Lake City Wasatch Mountains","caption":"52nd International Conference on Parallel Processing · Aug 7–10, 2023 · Salt Lake City, USA","full":"./assets/activities/icpp2023-banner.webp"}}</script>
   <script type="application/json" id="yp-backdrop-data">{"sage":{"watermark":"ADVANCED SCIENCE · 2026","submark":"SAGE · 21 PAGES","pages":["./assets/pages/sage-p1.webp","./assets/pages/sage-p2.webp","./assets/pages/sage-p3.webp","./assets/pages/sage-p4.webp","./assets/pages/sage-p5.webp"]},"stedge":{"watermark":"BIORXIV · 2026","submark":"STEDGE · 65 PAGES","pages":["./assets/pages/stedge-p1.webp","./assets/pages/stedge-p2.webp","./assets/pages/stedge-p3.webp","./assets/pages/stedge-p4.webp","./assets/pages/stedge-p5.webp"]},"coprojnet":{"watermark":"COPROJNET · MANUSCRIPT","submark":"IN PREPARATION · 105 P.","pages":["./assets/pages/coprojnet-p1.webp","./assets/pages/coprojnet-p2.webp","./assets/pages/coprojnet-p3.webp","./assets/pages/coprojnet-p4.webp","./assets/pages/coprojnet-p5.webp"]},"clb":{"watermark":"HCIS · 2024","submark":"CLB · 18 PAGES","pages":["./assets/pages/clb-p1.webp","./assets/pages/clb-p2.webp","./assets/pages/clb-p3.webp","./assets/pages/clb-p4.webp","./assets/pages/clb-p5.webp"]},"rlb_icpp":{"watermark":"ICPP 2023","submark":"SALT LAKE CITY · USA","pages":["./assets/pages/rlb_icpp-p1.webp","./assets/pages/rlb_icpp-p2.webp","./assets/pages/rlb_icpp-p3.webp","./assets/pages/rlb_icpp-p4.webp","./assets/pages/rlb_icpp-p5.webp"],"conf_banner":"./assets/activities/icpp2023-banner.webp","conf_pos":"48% center"},"rlb_ton":{"watermark":"IEEE/ACM TON · 2024","submark":"RLB · JOURNAL EXTENSION","pages":["./assets/pages/rlb_ton-p1.webp","./assets/pages/rlb_ton-p2.webp","./assets/pages/rlb_ton-p3.webp","./assets/pages/rlb_ton-p4.webp","./assets/pages/rlb_ton-p5.webp"]},"talb_iwqos":{"watermark":"IWQOS 2024","submark":"GUANGZHOU · CHINA","pages":["./assets/pages/talb_iwqos-p1.webp","./assets/pages/talb_iwqos-p2.webp","./assets/pages/talb_iwqos-p3.webp","./assets/pages/talb_iwqos-p4.webp","./assets/pages/talb_iwqos-p5.webp"],"conf_banner":"./assets/activities/iwqos2024-banner.webp","conf_pos":"78% center"},"talb_ton":{"watermark":"IEEE/ACM TON · REVIEW","submark":"TALB · SECOND ROUND","pages":["./assets/pages/talb_ton-p1.webp","./assets/pages/talb_ton-p2.webp","./assets/pages/talb_ton-p3.webp","./assets/pages/talb_ton-p4.webp","./assets/pages/talb_ton-p5.webp"]},"colb":{"watermark":"ISPA 2026","submark":"KUALA LUMPUR · MALAYSIA","pages":["./assets/pages/colb-p1.webp","./assets/pages/colb-p2.webp","./assets/pages/colb-p3.webp","./assets/pages/colb-p4.webp","./assets/pages/colb-p5.webp"],"conf_banner":"./assets/activities/ispa2026-banner.webp","conf_pos":"74% center"},"quietpath":{"watermark":"QUIETPATH · REVIEW","submark":"SYNC-AWARE EXPOSURE","pages":["./assets/pages/quietpath-p1.webp","./assets/pages/quietpath-p2.webp","./assets/pages/quietpath-p3.webp","./assets/pages/quietpath-p4.webp","./assets/pages/quietpath-p5.webp"]},"iterapred":{"watermark":"ITERAPRED · REVIEW","submark":"ITERATION-AWARE RDMA","pages":["./assets/pages/iterapred-p1.webp","./assets/pages/iterapred-p2.webp","./assets/pages/iterapred-p3.webp","./assets/pages/iterapred-p4.webp","./assets/pages/iterapred-p5.webp"]},"stepstagger":{"watermark":"STEPSTAGGER · REVIEW","submark":"PROACTIVE BURST SHAPING","pages":["./assets/pages/stepstagger-p1.webp","./assets/pages/stepstagger-p2.webp","./assets/pages/stepstagger-p3.webp","./assets/pages/stepstagger-p4.webp","./assets/pages/stepstagger-p5.webp"]}}</script>
-  <script type="application/json" id="yp-i18n-data">{"copiedEmail":"Copied {addr} ✓","copiedBib":"BibTeX copied to clipboard ✓","copiedPatent":"Copied {num} ✓","jumpBackPrefix":"Back to {label}","recentUpdatesLabel":"Recent updates","showingCount":"Showing {n} papers","sectionCount":"{n} papers","fieldSpatial":"Spatial Omics · Minimalist Graph","portraitCursorIdle":"TAP / HOLD","portraitCursorCrit":"BREAK!","portraitToastDark":"Switched to Dark Studio mode","portraitToastLight":"Switched to Light Editorial mode","fieldNetwork":"RDMA Fabric · Geometric Grid","cmdGroupPapers":"Publications","cmdGroupSoftware":"Software & Tools","cmdGroupActivities":"Academic Activities","cmdGroupPatents":"Inventor Records","cmdGroupActions":"Quick Actions","cmdTagCode":"Software","cmdTagTool":"AI Tool","cmdCopyEmail":"Copy email address","cmdThemeDark":"Switch to Dark studio theme","cmdThemeLight":"Switch to Light editorial theme","cmdMorphField":"Morph Hero topology canvas","cmdSwitchLang":"Switch to Chinese (中文版)","switchLangHref":"./zh.html","cmdEmpty":"No matching papers, tools or commands."}</script>
+  <script type="application/json" id="yp-i18n-data">{"copiedEmail":"Copied {addr} ✓","copiedBib":"BibTeX copied to clipboard ✓","copiedPatent":"Copied {num} ✓","jumpBackPrefix":"Back to {label}","recentUpdatesLabel":"Recent updates","showingCount":"Showing {n} papers","sectionCount":"{n} papers","fieldSpatial":"Spatial Omics · Minimalist Graph","portraitCursorIdle":"TAP / HOLD","portraitCursorCrit":"BREAK!","portraitToastDark":"Switched to Dark Studio mode","portraitToastLight":"Switched to Light Editorial mode","fieldNetwork":"RDMA Fabric · Geometric Grid","cmdGroupPapers":"Publications","cmdGroupSoftware":"Software & Tools","cmdGroupActivities":"Academic Activities","cmdGroupPatents":"Inventor Records","cmdGroupActions":"Quick Actions","cmdTagCode":"Software","cmdTagTool":"AI Tool","cmdCopyEmail":"Copy email address","cmdThemeDark":"Switch to Dark studio theme","cmdThemeLight":"Switch to Light editorial theme","cmdMorphField":"Morph Hero topology canvas","cmdReplayIntro":"Replay opening choreography","cmdSwitchLang":"Switch to Chinese (中文版)","switchLangHref":"./zh.html","cmdEmpty":"No matching papers, tools or commands."}</script>
 </div>
 
-  <script src="./assets/studio.js?v=16360f50" defer></script>
+  <script src="./assets/studio.js?v=60ed0d4f" defer></script>
 </body>
 </html>

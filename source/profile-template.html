@@ -4,6 +4,23 @@
   <div class="yp-scroll-progress" aria-hidden="true"><div class="yp-scroll-progress-bar"></div></div>
   <div class="yp-grain" aria-hidden="true"></div>
 
+  <!-- Studio Opening Choreography (FLIP Entity Dock × Swiss 1px Drafting Axis) -->
+  <div class="yp-intro" id="yp-intro" aria-hidden="true">
+    <div class="yp-intro-curtain"></div>
+    <div class="yp-intro-axis"></div>
+    <span class="yp-intro-mark"></span>
+    <div class="yp-intro-portrait">
+      <img class="yp-intro-img yp-intro-img-light" src="./assets/portrait.webp" alt="" width="156" height="156" decoding="async">
+      <img class="yp-intro-img yp-intro-img-dark" src="./assets/portrait-dark.webp" alt="" width="156" height="156" decoding="async">
+      <span class="yp-intro-shutter"></span>
+    </div>
+    <div class="yp-intro-meta">
+      <span class="yp-intro-code">YIHE-CSU · RESEARCH PROFILE</span>
+      <span class="yp-intro-sub">SPATIAL OMICS × RDMA SYSTEMS</span>
+    </div>
+    <span class="yp-intro-skip">Click or scroll to skip</span>
+  </div>
+
   <div class="yp-ambient" aria-hidden="true">
     <div class="yp-ambient-glow"></div>
     <canvas class="yp-hero-canvas"></canvas>
@@ -33,7 +50,7 @@
   <div class="yp-stage">
     <header>
       <div class="yp-topline yp-hero-reveal" style="--d:20ms">
-        <div class="yp-wordmark"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / research profile</div>
+        <button type="button" class="yp-wordmark" data-replay-intro data-cursor="REPLAY" title="Replay opening choreography"><span class="yp-mark" aria-hidden="true"></span> yihe-csu / research profile</button>
         <div class="yp-top-controls">
           <button type="button" class="yp-cmd-trigger" data-open-cmd data-magnetic data-cursor="SEARCH" aria-label="Open command palette">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -121,26 +138,30 @@
           </div>
         </aside>
       </div>
-
-      <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
-        <nav class="yp-nav" aria-label="Research profile sections">
-          <div class="yp-nav-links">
-            <span class="yp-nav-indicator" aria-hidden="true"></span>
-            <a href="#yp-spatial"><span>01</span>Spatial omics</a>
-            <a href="#yp-networks"><span>02</span>Datacenter networks</a>
-            <a href="#yp-software"><span>03</span>Research software</a>
-            <a href="#yp-tools"><span>04</span>Developer tools</a>
-            <a href="#yp-activities"><span>05</span>Activities &amp; patents</a>
-          </div>
-          <div class="yp-nav-quick">
-            <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="Open command palette">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <span class="yp-kbd">⌘K</span>
-            </button>
-          </div>
-        </nav>
-      </div>
     </header>
+
+    <div class="yp-nav-wrap yp-hero-reveal" style="--d:440ms">
+      <nav class="yp-nav" aria-label="Research profile sections">
+        <button type="button" class="yp-nav-brand" data-btt aria-label="Back to top" title="Back to top">
+          <span class="yp-nav-brand-dot" aria-hidden="true"></span>
+          <span>Yi He</span>
+        </button>
+        <div class="yp-nav-links">
+          <span class="yp-nav-indicator" aria-hidden="true"></span>
+          <a href="#yp-spatial"><span>01</span>Spatial omics</a>
+          <a href="#yp-networks"><span>02</span>Datacenter networks</a>
+          <a href="#yp-software"><span>03</span>Research software</a>
+          <a href="#yp-tools"><span>04</span>Developer tools</a>
+          <a href="#yp-activities"><span>05</span>Activities &amp; patents</a>
+        </div>
+        <div class="yp-nav-quick">
+          <button type="button" class="yp-cmd-trigger yp-nav-cmd" data-open-cmd aria-label="Open command palette">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <span class="yp-kbd">⌘K</span>
+          </button>
+        </div>
+      </nav>
+    </div>
 
     <main>
       <section class="yp-news" data-reveal aria-label="Recent updates">
@@ -202,9 +223,24 @@
       </section>
     </main>
 
-    <footer class="yp-footer">
-      <span>Yi He · Central South University</span>
-      <span>Research profile · <a href="#yp-spatial">Back to research <span class="yp-arrow up" aria-hidden="true">↑</span></a></span>
+    <footer class="yp-footer" aria-label="Colophon and local status">
+      <div class="yp-colophon-loc">
+        <span class="yp-clock-dot" aria-hidden="true"></span>
+        <span>Changsha, CN</span>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <time class="yp-live-clock" data-live-clock>--:--:--</time>
+        <span class="yp-colophon-tz">UTC+8</span>
+      </div>
+      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 Works · 6 Patents</div>
+      <div class="yp-colophon-actions">
+        <button type="button" class="yp-footer-btn" data-open-cmd>⌘K Index</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-replay-intro>Replay</button>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <a href="./zh.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <span class="yp-colophon-sep" aria-hidden="true">·</span>
+        <button type="button" class="yp-footer-btn" data-btt>Top <span class="yp-arrow up" aria-hidden="true">↑</span></button>
+      </div>
     </footer>
   </div>
 

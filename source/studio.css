@@ -370,6 +370,11 @@ html.yp-theme-transition::view-transition-new(root){z-index:2}
   border-bottom:1px solid var(--yp-line);
 }
 #yihe-academic-preview .yp-wordmark{
+  appearance:none;
+  background:transparent;
+  border:0;
+  padding:0;
+  cursor:pointer;
   font-family:var(--yp-mono);
   font-size:11px;
   letter-spacing:.12em;
@@ -378,6 +383,13 @@ html.yp-theme-transition::view-transition-new(root){z-index:2}
   display:flex;
   align-items:center;
   gap:10px;
+  transition:color .22s var(--ease-expo);
+}
+#yihe-academic-preview .yp-wordmark:hover{color:var(--yp-ink)}
+#yihe-academic-preview .yp-wordmark:focus-visible{
+  outline:2px solid var(--yp-accent);
+  outline-offset:4px;
+  border-radius:4px;
 }
 #yihe-academic-preview .yp-mark{
   width:8px;
@@ -1064,10 +1076,10 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
 #yihe-academic-preview .yp-spotlight:hover::before{opacity:1}
 #yihe-academic-preview .yp-spotlight > *{position:relative;z-index:1}
 
-/* Sticky Studio Navigation */
+/* Sticky Studio Navigation -> Floating Island Dock */
 #yihe-academic-preview .yp-nav-wrap{
   position:sticky;
-  top:10px;
+  top:12px;
   z-index:30;
   margin-top:4px;
   transition:transform .35s var(--ease-expo);
@@ -1077,21 +1089,80 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
+  gap:10px;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
   padding:8px 12px;
   border-top:2px solid var(--yp-line-strong);
   border-bottom:1px solid var(--yp-line);
+  border-left:1px solid transparent;
+  border-right:1px solid transparent;
   background:color-mix(in srgb,var(--yp-page) 84%,transparent);
   backdrop-filter:blur(16px) saturate(150%);
   -webkit-backdrop-filter:blur(16px) saturate(150%);
-  transition:border-radius .38s var(--ease-expo),box-shadow .38s var(--ease-expo),border-color .38s var(--ease-expo),background-color .38s var(--ease-expo),padding .38s var(--ease-expo);
+  transition:max-width .44s var(--ease-expo),border-radius .42s var(--ease-expo),box-shadow .42s var(--ease-expo),border-color .38s var(--ease-expo),background-color .38s var(--ease-expo),padding .42s var(--ease-expo);
 }
 #yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav{
-  border-radius:12px;
+  max-width:896px;
+  border-radius:14px;
   border:1px solid var(--yp-line-hover);
   background:var(--yp-surface-glass);
-  box-shadow:var(--yp-shadow-md),inset 0 1px 0 var(--yp-specular);
-  padding:8px 14px;
+  backdrop-filter:blur(22px) saturate(170%);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  box-shadow:0 12px 34px var(--yp-sh-c2),inset 0 1px 0 var(--yp-specular);
+  padding:7px 12px;
+}
+#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav-links{
+  gap:2px 3px;
+}
+#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav a{
+  font-size:12px;
+  padding:5px 8.5px;
+  white-space:nowrap;
+}
+#yihe-academic-preview .yp-nav-brand{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-right:1px solid transparent;
+  background:transparent;
+  color:var(--yp-ink);
+  font-family:var(--yp-mono);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  cursor:pointer;
+  flex-shrink:0;
+  transition:max-width .42s var(--ease-expo),padding .42s var(--ease-expo),margin .42s var(--ease-expo),opacity .28s var(--ease-expo),border-color .32s var(--ease-expo),color .2s var(--ease-expo);
+}
+#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav-brand{
+  max-width:96px;
+  padding:4px 11px 4px 2px;
+  margin-right:2px;
+  border-right-color:var(--yp-line);
+  opacity:1;
+  pointer-events:auto;
+}
+#yihe-academic-preview .yp-nav-brand:hover{color:var(--yp-accent)}
+#yihe-academic-preview .yp-nav-brand-dot{
+  width:7px;
+  height:7px;
+  border-radius:2px;
+  background:var(--yp-chapter-accent);
+  box-shadow:0 0 0 2.5px color-mix(in srgb,var(--yp-chapter-accent) 22%,transparent);
+  flex-shrink:0;
+  transition:background-color .45s var(--ease-expo),box-shadow .45s var(--ease-expo);
 }
 #yihe-academic-preview .yp-nav-links{
   position:relative;
@@ -1362,11 +1433,16 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   border-radius:14px;
   scroll-margin-top:86px;
   position:relative;
-  transition:background-color .3s var(--ease-expo),box-shadow .35s var(--ease-expo);
+  transition:background-color .3s var(--ease-expo),box-shadow .35s var(--ease-expo),opacity .38s var(--ease-expo);
 }
 #yihe-academic-preview .yp-paper:first-child{padding-top:20px}
 #yihe-academic-preview .yp-paper:hover{
   background:color-mix(in srgb,var(--yp-surface) 58%,transparent);
+}
+@media(hover:hover) and (pointer:fine){
+  #yihe-academic-preview .yp-section:has(.yp-paper:hover) .yp-paper.is-revealed:not(:hover){
+    opacity:.54;
+  }
 }
 #yihe-academic-preview .yp-paper.is-spotlight-pulse{
   animation:ypPaperPulse 1.5s var(--ease-expo);
@@ -2291,20 +2367,74 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   text-decoration:none;
 }
 
+/* Swiss Studio Colophon & Live Local Clock */
 #yihe-academic-preview .yp-footer{
   display:flex;
   flex-wrap:wrap;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
+  gap:10px 18px;
   border-top:1px solid var(--yp-line);
-  padding-top:20px;
+  padding-top:22px;
   font-family:var(--yp-mono);
   font-size:11px;
+  letter-spacing:.03em;
   color:var(--yp-secondary);
 }
-#yihe-academic-preview .yp-footer a{color:var(--yp-secondary);transition:color .2s var(--ease-expo)}
-#yihe-academic-preview .yp-footer a:hover{color:var(--yp-ink);text-decoration:none}
+#yihe-academic-preview .yp-colophon-loc,
+#yihe-academic-preview .yp-colophon-actions{
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#yihe-academic-preview .yp-clock-dot{
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--yp-green);
+  box-shadow:0 0 0 2.5px color-mix(in srgb,var(--yp-green) 22%,transparent);
+  flex-shrink:0;
+  animation:ypStatusBreath 2.6s ease-in-out infinite;
+}
+#yihe-academic-preview .yp-live-clock{
+  color:var(--yp-ink);
+  font-weight:500;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.04em;
+}
+#yihe-academic-preview .yp-colophon-tz{
+  font-size:9.5px;
+  padding:1px 5px;
+  border-radius:4px;
+  border:1px solid var(--yp-line);
+  background:var(--yp-surface-subtle);
+  color:var(--yp-secondary);
+}
+#yihe-academic-preview .yp-colophon-coords{
+  font-variant-numeric:tabular-nums;
+  color:var(--yp-secondary);
+  opacity:.86;
+}
+#yihe-academic-preview .yp-colophon-sep{opacity:.45}
+#yihe-academic-preview .yp-footer a,
+#yihe-academic-preview .yp-footer-btn{
+  appearance:none;
+  background:transparent;
+  border:0;
+  padding:0;
+  font:inherit;
+  letter-spacing:inherit;
+  color:var(--yp-secondary);
+  cursor:pointer;
+  text-decoration:none;
+  transition:color .2s var(--ease-expo);
+}
+#yihe-academic-preview .yp-footer a:hover,
+#yihe-academic-preview .yp-footer-btn:hover{
+  color:var(--yp-ink);
+  text-decoration:none;
+}
 
 /* Studio Shared-Element Zoom/Pan Lightbox */
 #yihe-academic-preview .yp-lightbox{
@@ -2888,6 +3018,150 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   transform:scale(.78);
 }
 
+/* ==========================================================================
+   Studio Opening Choreography (FLIP Entity Dock × Swiss 1px Drafting Axis)
+   ========================================================================== */
+#yihe-academic-preview .yp-intro{
+  display:none;
+}
+html.yp-intro-active #yihe-academic-preview .yp-intro{
+  display:block;
+  position:fixed;
+  inset:0;
+  z-index:220;
+  pointer-events:auto;
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#yihe-academic-preview .yp-intro-curtain{
+  position:absolute;
+  inset:0;
+  background:var(--yp-page);
+  will-change:clip-path,opacity;
+}
+#yihe-academic-preview .yp-intro-axis{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:min(932px,calc(100vw - 88px));
+  height:1px;
+  margin-left:calc(min(932px,calc(100vw - 88px)) / -2);
+  background:var(--yp-line);
+  transform-origin:50% 50%;
+  transform:scaleX(0);
+  will-change:transform,opacity;
+}
+#yihe-academic-preview .yp-intro-mark{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:8px;
+  height:8px;
+  margin:-4px 0 0 -106px;
+  border-radius:2px;
+  background:var(--yp-accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--yp-accent) 20%,transparent);
+  opacity:0;
+  will-change:transform,opacity;
+}
+#yihe-academic-preview .yp-intro-portrait{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:156px;
+  height:156px;
+  margin:-78px 0 0 -78px;
+  border-radius:14px;
+  overflow:hidden;
+  border:1px solid var(--yp-line);
+  background:var(--yp-surface);
+  box-shadow:var(--yp-shadow-lg);
+  clip-path:inset(14% 0 14% 0 round 14px);
+  opacity:0;
+  transform-origin:50% 50%;
+  will-change:transform,clip-path,opacity;
+}
+#yihe-academic-preview .yp-intro-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  pointer-events:none;
+}
+#yihe-academic-preview .yp-intro-img-light{z-index:1}
+#yihe-academic-preview .yp-intro-img-dark{
+  z-index:2;
+  opacity:0;
+  will-change:opacity;
+}
+#yihe-academic-preview[data-theme="dark"] .yp-intro-img-dark{opacity:1}
+@media(prefers-color-scheme:dark){
+  #yihe-academic-preview[data-theme="auto"] .yp-intro-img-dark{opacity:1}
+}
+#yihe-academic-preview .yp-intro-shutter{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+  opacity:0;
+  background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,.42) 50%,transparent 76%);
+  transform:translate3d(-120%,0,0);
+  will-change:transform,opacity;
+}
+#yihe-academic-preview .yp-intro-meta{
+  position:fixed;
+  top:calc(50% + 96px);
+  left:50%;
+  transform:translate3d(-50%,10px,0);
+  opacity:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  text-align:center;
+  white-space:nowrap;
+  pointer-events:none;
+  will-change:transform,opacity;
+}
+#yihe-academic-preview .yp-intro-code{
+  font-family:var(--yp-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--yp-ink);
+}
+#yihe-academic-preview .yp-intro-sub{
+  font-family:var(--yp-mono);
+  font-size:10px;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  color:var(--yp-secondary);
+}
+#yihe-academic-preview .yp-intro-skip{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  font-family:var(--yp-mono);
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--yp-secondary);
+  opacity:0;
+  pointer-events:none;
+  will-change:opacity;
+}
+@media(max-width:860px){
+  #yihe-academic-preview .yp-intro-axis{
+    width:calc(100vw - 48px);
+    margin-left:calc((100vw - 48px) / -2);
+  }
+}
+
 /* Editorial Entrance & Scroll Reveal Choreography (100% GPU Compositor Properties) */
 html.yp-motion-ready #yihe-academic-preview .yp-hero-reveal{
   opacity:0;
@@ -2900,6 +3174,9 @@ html.yp-motion-ready #yihe-academic-preview.is-loaded .yp-hero-reveal{
   opacity:1;
   transform:translate3d(0,0,0);
   clip-path:inset(0 0 0% 0);
+}
+html.yp-motion-ready #yihe-academic-preview.is-loaded .yp-nav-wrap.yp-hero-reveal{
+  clip-path:none;
 }
 html.yp-motion-ready #yihe-academic-preview [data-reveal]{
   opacity:0;
@@ -2922,6 +3199,24 @@ html.yp-motion-ready #yihe-academic-preview .yp-subgroup.is-revealed::after{
 }
 
 /* Responsive Breakpoints */
+html.yp-intro-docking #yihe-academic-preview .yp-topline,
+html.yp-intro-docking #yihe-academic-preview .yp-hero-side{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  clip-path:inset(0 0 0% 0);
+  transition:none;
+}
+html.yp-intro-docking #yihe-academic-preview .yp-top-controls,
+html.yp-intro-docking #yihe-academic-preview .yp-research-index{
+  opacity:0;
+  transform:translate3d(0,14px,0);
+}
+html.yp-intro-docking #yihe-academic-preview.is-loaded .yp-top-controls,
+html.yp-intro-docking #yihe-academic-preview.is-loaded .yp-research-index{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  transition:opacity .65s var(--ease-expo) .22s,transform .78s var(--ease-expo) .22s;
+}
 @media(max-width:860px){
   #yihe-academic-preview .yp-stage{padding:20px 24px 40px}
   #yihe-academic-preview .yp-hero{grid-template-columns:1fr;gap:28px;padding:34px 0 32px}
@@ -2955,7 +3250,8 @@ html.yp-motion-ready #yihe-academic-preview .yp-subgroup.is-revealed::after{
   #yihe-academic-preview .yp-section h2{font-size:28px}
   #yihe-academic-preview .yp-section-head{grid-template-columns:36px minmax(0,1fr);gap:10px}
   #yihe-academic-preview .yp-paper h3{font-size:20px}
-  #yihe-academic-preview .yp-nav-cmd{display:none}
+  #yihe-academic-preview .yp-nav-cmd,
+  #yihe-academic-preview .yp-nav-brand{display:none}
   #yihe-academic-preview .yp-lb-nav{display:none}
   #yihe-academic-preview .yp-lb-hint{display:none}
 }
@@ -2981,7 +3277,8 @@ html.yp-motion-ready #yihe-academic-preview .yp-subgroup.is-revealed::after{
     animation-iteration-count:1!important;
     transition-duration:.01ms!important;
   }
-  #yihe-academic-preview .yp-cursor{display:none!important}
+  #yihe-academic-preview .yp-cursor,
+  #yihe-academic-preview .yp-intro{display:none!important}
   #yihe-academic-preview .yp-hero-canvas{display:none!important}
 }
 
@@ -3004,6 +3301,7 @@ html.yp-motion-ready #yihe-academic-preview .yp-subgroup.is-revealed::after{
     color:#111827!important;
   }
   #yihe-academic-preview .yp-scroll-progress,
+  #yihe-academic-preview .yp-intro,
   #yihe-academic-preview .yp-grain,
   #yihe-academic-preview .yp-ambient,
   #yihe-academic-preview .yp-paper-stage,
@@ -3024,6 +3322,8 @@ html.yp-motion-ready #yihe-academic-preview .yp-subgroup.is-revealed::after{
   #yihe-academic-preview .yp-portrait-ripple,
   #yihe-academic-preview .yp-portrait-flash,
   #yihe-academic-preview .yp-posture-svg,
+  #yihe-academic-preview .yp-colophon-actions,
+  #yihe-academic-preview .yp-clock-dot,
   #yihe-academic-preview .yp-patent-copy,
   #yihe-academic-preview .yp-bib-collapse{display:none!important}
   #yihe-academic-preview .yp-stage{max-width:none;padding:0}
