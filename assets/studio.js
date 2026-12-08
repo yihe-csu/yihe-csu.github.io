@@ -232,28 +232,58 @@
   let smoothDamping = 12.5; // snappy wheel damping; lower for long anchor glides
   let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   let cachedStickyThreshold = 9999;
+  let cachedDockThreshold = 99999;
   let isNavStuck = false;
+  let isNavDock = false;
   let isBttVisible = false;
   let jumpBackState = null;
   let visualsRaf = null;
+  const headerEl = root.querySelector('header');
+  const activitiesEl = root.querySelector('#yp-activities');
 
   const getLiveMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
+  const syncActiveNavIndicator = () => {
+    const activeNav = root.querySelector('.yp-nav a.is-active');
+    if (activeNav) moveNavIndicator(activeNav, true);
+  };
+
+  let resizeSyncRaf = null;
   const refreshScrollMetrics = () => {
     cachedMaxScroll = Math.max(1, getLiveMaxScroll());
     if (navWrap) {
-      const wasStuck = navWrap.classList.contains('is-stuck');
-      if (wasStuck) navWrap.classList.remove('is-stuck');
-      cachedStickyThreshold = Math.max(0, navWrap.getBoundingClientRect().top + window.scrollY - 14);
+      // Measure non-sticky <header> bottom so sticky nav threshold is 100% scroll-invariant
+      cachedStickyThreshold = headerEl
+        ? Math.max(0, headerEl.getBoundingClientRect().bottom + window.scrollY - 6)
+        : 520;
+      const deepByRatio = cachedMaxScroll * 0.75;
+      const deepByActivities = activitiesEl
+        ? activitiesEl.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45
+        : deepByRatio;
+      cachedDockThreshold = Math.max(
+        cachedStickyThreshold + 320,
+        Math.min(cachedMaxScroll * 0.80, Math.min(deepByRatio, deepByActivities))
+      );
+      const prevDock = isNavDock;
       isNavStuck = window.scrollY >= cachedStickyThreshold;
+      isNavDock = window.scrollY >= cachedDockThreshold;
       navWrap.classList.toggle('is-stuck', isNavStuck);
+      navWrap.classList.toggle('is-dock', isNavDock);
+      if (prevDock !== isNavDock) {
+        requestAnimationFrame(syncActiveNavIndicator);
+        setTimeout(syncActiveNavIndicator, 450);
+      }
     }
   };
   refreshScrollMetrics();
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => {
-      cachedMaxScroll = Math.max(1, getLiveMaxScroll());
-      updateScrollVisuals();
+      if (resizeSyncRaf) return;
+      resizeSyncRaf = requestAnimationFrame(() => {
+        resizeSyncRaf = null;
+        refreshScrollMetrics();
+        updateScrollVisuals();
+      });
     }).observe(root);
   }
 
@@ -287,9 +317,14 @@
 
     if (navWrap) {
       const nextStuck = sy >= cachedStickyThreshold;
+      const nextDock = sy >= cachedDockThreshold;
       if (nextStuck !== isNavStuck) {
         isNavStuck = nextStuck;
         navWrap.classList.toggle('is-stuck', isNavStuck);
+      }
+      if (nextDock !== isNavDock) {
+        isNavDock = nextDock;
+        navWrap.classList.toggle('is-dock', isNavDock);
         const syncNavPill = () => {
           const activeNav = root.querySelector('.yp-nav a.is-active');
           if (activeNav) moveNavIndicator(activeNav, true);

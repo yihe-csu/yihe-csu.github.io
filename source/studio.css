@@ -1076,10 +1076,10 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
 #yihe-academic-preview .yp-spotlight:hover::before{opacity:1}
 #yihe-academic-preview .yp-spotlight > *{position:relative;z-index:1}
 
-/* Sticky Studio Navigation -> Floating Island Dock */
+/* Sticky Studio Navigation -> Stage 1 Calm Reading Strip -> Stage 2 Deep-Page Floating Dock */
 #yihe-academic-preview .yp-nav-wrap{
   position:sticky;
-  top:12px;
+  top:10px;
   z-index:30;
   margin-top:4px;
   transition:transform .35s var(--ease-expo);
@@ -1104,6 +1104,15 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   transition:max-width .44s var(--ease-expo),border-radius .42s var(--ease-expo),box-shadow .42s var(--ease-expo),border-color .38s var(--ease-expo),background-color .38s var(--ease-expo),padding .42s var(--ease-expo);
 }
 #yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav{
+  border-top:1px solid var(--yp-line);
+  border-left-color:var(--yp-line);
+  border-right-color:var(--yp-line);
+  border-bottom-color:var(--yp-line);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--yp-page) 88%,transparent);
+  box-shadow:0 6px 20px var(--yp-sh-c1);
+}
+#yihe-academic-preview .yp-nav-wrap.is-dock .yp-nav{
   max-width:896px;
   border-radius:14px;
   border:1px solid var(--yp-line-hover);
@@ -1113,10 +1122,10 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   box-shadow:0 12px 34px var(--yp-sh-c2),inset 0 1px 0 var(--yp-specular);
   padding:7px 12px;
 }
-#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav-links{
+#yihe-academic-preview .yp-nav-wrap.is-dock .yp-nav-links{
   gap:2px 3px;
 }
-#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav a{
+#yihe-academic-preview .yp-nav-wrap.is-dock .yp-nav a{
   font-size:12px;
   padding:5px 8.5px;
   white-space:nowrap;
@@ -1146,7 +1155,7 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   flex-shrink:0;
   transition:max-width .42s var(--ease-expo),padding .42s var(--ease-expo),margin .42s var(--ease-expo),opacity .28s var(--ease-expo),border-color .32s var(--ease-expo),color .2s var(--ease-expo);
 }
-#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav-brand{
+#yihe-academic-preview .yp-nav-wrap.is-dock .yp-nav-brand{
   max-width:96px;
   padding:4px 11px 4px 2px;
   margin-right:2px;
@@ -1216,7 +1225,7 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   pointer-events:none;
   transition:opacity .3s var(--ease-expo),transform .3s var(--ease-expo);
 }
-#yihe-academic-preview .yp-nav-wrap.is-stuck .yp-nav-cmd{
+#yihe-academic-preview .yp-nav-wrap.is-dock .yp-nav-cmd{
   opacity:1;
   transform:translateX(0);
   pointer-events:auto;
