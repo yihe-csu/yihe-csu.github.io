@@ -85,6 +85,14 @@
 <!--STUDIO_JS_TAG-->
   <script>
     (()=>{
+      const wrap=document.querySelector('[data-gc-wrap]');
+      const out=document.querySelector('[data-gc-count]');
+      if(wrap&&out&&location.protocol!=='file:'){
+        fetch('https://yihe-csu.goatcounter.com/counter/TOTAL.json')
+          .then(r=>r.ok?r.json():null)
+          .then(d=>{if(d&&d.count){out.textContent=d.count;wrap.hidden=false;}})
+          .catch(()=>{});
+      }
       try{
         const p=new URLSearchParams(location.search);
         if(p.get('ignore_me')==='1'){localStorage.setItem('skipgc','t');alert('GoatCounter analytics disabled on this browser.');}

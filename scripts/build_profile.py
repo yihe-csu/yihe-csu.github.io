@@ -804,7 +804,7 @@ def build_zh_fragment(studio_css, studio_js, spatial_zh, network_zh, figures_zh,
         <time class="yp-live-clock" data-live-clock>--:--:--</time>
         <span class="yp-colophon-tz">UTC+8</span>
       </div>
-      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 篇论文 · 6 项专利</div>
+      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 篇论文 · 6 项专利<span data-gc-wrap hidden> · <span data-gc-count></span> 次访问</span></div>
       <div class="yp-colophon-actions">
         <button type="button" class="yp-footer-btn" data-open-cmd>⌘K 检索</button>
         <span class="yp-colophon-sep" aria-hidden="true">·</span>

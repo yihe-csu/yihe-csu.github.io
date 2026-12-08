@@ -473,7 +473,7 @@
         <time class="yp-live-clock" data-live-clock>--:--:--</time>
         <span class="yp-colophon-tz">UTC+8</span>
       </div>
-      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 篇论文 · 6 项专利</div>
+      <div class="yp-colophon-coords">28.17° N, 112.93° E · 12 篇论文 · 6 项专利<span data-gc-wrap hidden> · <span data-gc-count></span> 次访问</span></div>
       <div class="yp-colophon-actions">
         <button type="button" class="yp-footer-btn" data-open-cmd>⌘K 检索</button>
         <span class="yp-colophon-sep" aria-hidden="true">·</span>
@@ -564,6 +564,14 @@
   <script src="./assets/studio.js?v=2c6196b3" defer></script>
   <script>
     (()=>{
+      const wrap=document.querySelector('[data-gc-wrap]');
+      const out=document.querySelector('[data-gc-count]');
+      if(wrap&&out&&location.protocol!=='file:'){
+        fetch('https://yihe-csu.goatcounter.com/counter/TOTAL.json')
+          .then(r=>r.ok?r.json():null)
+          .then(d=>{if(d&&d.count){out.textContent=d.count;wrap.hidden=false;}})
+          .catch(()=>{});
+      }
       try{
         const p=new URLSearchParams(location.search);
         if(p.get('ignore_me')==='1'){localStorage.setItem('skipgc','t');alert('GoatCounter analytics disabled on this browser.');}
