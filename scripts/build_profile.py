@@ -505,7 +505,7 @@ def build_backdrops():
         'talb_iwqos':  ('IWQOS 2024',              'GUANGZHOU · CHINA',         'activities/iwqos2024-banner.webp','78% center'),
         'talb_ton':    ('IEEE/ACM TON · REVIEW',   'TALB · SECOND ROUND',       None,                              None),
         'colb':        ('ISPA 2026',               'KUALA LUMPUR · MALAYSIA',   'activities/ispa2026-banner.webp', '74% center'),
-        'quietpath':   ('QUIETPATH · REVIEW',      'SYNC-AWARE EXPOSURE',       None,                              None),
+        'quietpath':   ('COMPUTER NETWORKS · 2026', 'QUIETPATH · ACCEPTED',      None,                              None),
         'iterapred':   ('ITERAPRED · REVIEW',      'ITERATION-AWARE RDMA',      None,                              None),
         'stepstagger': ('STEPSTAGGER · REVIEW',    'PROACTIVE BURST SHAPING',   None,                              None),
     }

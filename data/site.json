@@ -1,6 +1,11 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "news": [
+    {
+      "date": "12.09",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> accepted in <em>Computer Networks</em> — synchronization-aware path exposure control for distributed training.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> 录用于 <em>Computer Networks</em> —— 面向分布式训练的同步感知路径暴露控制。"
+    },
     {
       "date": "12.04",
       "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> code, six tutorials and supporting datasets are now public: <a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">Data</a>.",

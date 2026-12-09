@@ -197,9 +197,9 @@
       "display_authors": [
         "Yi He et al."
       ],
-      "status": "Under review",
-      "venue": null,
-      "year": null,
+      "status": "Accepted",
+      "venue": "Computer Networks",
+      "year": 2026,
       "summary_en": "Synchronization-aware path exposure control for reducing tail amplification in distributed training.",
       "public_links": {},
       "relation": null
