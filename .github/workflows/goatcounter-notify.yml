@@ -1,0 +1,65 @@
+name: GoatCounter Visit Notifier
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_test:
+        description: 'Send a test push even if there are no new visits'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goatcounter-visit-notifier
+  cancel-in-progress: false
+
+jobs:
+  check-and-notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main (read script)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/notify_visits.py
+
+      - name: Checkout analytics-state branch
+        run: |
+          mkdir -p /tmp/gc-state
+          cd /tmp/gc-state
+          git init
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin analytics-state >/dev/null 2>&1; then
+            git fetch --depth=1 origin analytics-state
+            git checkout -B analytics-state origin/analytics-state
+          else
+            git checkout --orphan analytics-state
+          fi
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check GoatCounter & push via ServerChan3
+        env:
+          GOATCOUNTER_SITE: yihe-csu
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+          GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+          STATE_FILE: /tmp/gc-state/state.json
+          FORCE_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.force_test || 'false' }}
+        run: python3 scripts/notify_visits.py
+
+      - name: Persist updated state (only if changed)
+        run: |
+          cd /tmp/gc-state
+          if [ -f state.json ] && { [ -n "$(git status --porcelain)" ] || ! git rev-parse --verify HEAD >/dev/null 2>&1; }; then
+            git add state.json
+            git commit -m "chore: update goatcounter visit state"
+            git push origin analytics-state
+          else
+            echo "State unchanged, skipping push."
+          fi
