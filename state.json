@@ -1,0 +1,17 @@
+{
+  "updated_at": "2026-12-14 15:37 CST",
+  "total": 10,
+  "en": 10,
+  "zh": 0,
+  "locations": {},
+  "toprefs": {
+    "Unknown": 8,
+    "bing.com": 1,
+    "github.com": 1
+  },
+  "systems": {
+    "Windows": 6,
+    "Android": 3,
+    "iOS": 1
+  }
+}
