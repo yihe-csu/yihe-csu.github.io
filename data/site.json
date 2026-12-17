@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-17",
   "news": [
     {
-      "date": "12.09",
-      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> accepted in <em>Computer Networks</em> — synchronization-aware path exposure control for distributed training.",
-      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> 录用于 <em>Computer Networks</em> —— 面向分布式训练的同步感知路径暴露控制。"
+      "date": "12.17",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> published in <em>Computer Networks</em> — synchronization-aware path exposure control for distributed training.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> 正式发表于 <em>Computer Networks</em> —— 面向分布式训练的同步感知路径暴露控制。"
     },
     {
       "date": "12.04",

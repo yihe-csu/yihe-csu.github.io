@@ -195,13 +195,21 @@
       "family": "QuietPath",
       "title": "QuietPath: Synchronization-Aware Path Exposure Control for Distributed Training",
       "display_authors": [
-        "Yi He et al."
+        "Jifang Rong",
+        "Chengke Ran",
+        "Fengjuan Zhang",
+        "Yi He",
+        "Xuchong Liu",
+        "Qiangying Xiao",
+        "Hua Sun"
       ],
-      "status": "Accepted",
+      "status": "Published",
       "venue": "Computer Networks",
       "year": 2026,
       "summary_en": "Synchronization-aware path exposure control for reducing tail amplification in distributed training.",
-      "public_links": {},
+      "public_links": {
+        "paper": "https://doi.org/10.1016/j.comnet.2026.113040"
+      },
       "relation": null
     },
     {
