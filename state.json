@@ -1,24 +1,20 @@
 {
-  "updated_at": "2026-12-14 15:54 CST",
-  "total": 10,
-  "en": 10,
-  "zh": 0,
+  "updated_at": "2026-12-17 22:54 CST",
+  "total": 12,
+  "en": 11,
+  "zh": 1,
   "locations": {
     "United States": 4,
     "Brazil": 2,
-    "Argentina": 1,
-    "Hong Kong": 1,
-    "Japan": 1,
-    "Singapore": 1
+    "Argentina": 1
   },
   "toprefs": {
-    "Unknown": 8,
+    "Unknown": 4,
     "bing.com": 1,
     "github.com": 1
   },
   "systems": {
     "Windows": 6,
-    "Android": 3,
     "iOS": 1
   }
 }
