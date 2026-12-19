@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout main (read script)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           sparse-checkout: |
             scripts/notify_visits.py
@@ -35,11 +35,35 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code --heads origin analytics-state >/dev/null 2>&1; then
-            git fetch --depth=1 origin analytics-state
+
+          # Retry ls-remote to distinguish "branch missing (exit 2)" from transient network error (exit 128)
+          rc=128
+          for attempt in 1 2 3; do
+            set +e
+            git ls-remote --exit-code --heads origin analytics-state >/dev/null 2>&1
+            rc=$?
+            set -e
+            if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then
+              break
+            fi
+            echo "ls-remote transient failure (exit $rc), retry $attempt/3..."
+            sleep $((attempt * 3))
+          done
+
+          if [ "$rc" -eq 0 ]; then
+            for attempt in 1 2 3; do
+              if git fetch --depth=1 origin analytics-state; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              sleep $((attempt * 3))
+            done
             git checkout -B analytics-state origin/analytics-state
-          else
+          elif [ "$rc" -eq 2 ]; then
             git checkout --orphan analytics-state
+          else
+            echo "Failed to reach GitHub after retries (exit $rc)." >&2
+            exit "$rc"
           fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -59,7 +83,14 @@ jobs:
           if [ -f state.json ] && { [ -n "$(git status --porcelain)" ] || ! git rev-parse --verify HEAD >/dev/null 2>&1; }; then
             git add state.json
             git commit -m "chore: update goatcounter visit state"
-            git push origin analytics-state
+            for attempt in 1 2 3; do
+              if git push origin analytics-state; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then exit 1; fi
+              echo "git push transient failure, retry $attempt/3..."
+              sleep $((attempt * 3))
+            done
           else
             echo "State unchanged, skipping push."
           fi
