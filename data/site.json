@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-25",
   "news": [
+    {
+      "date": "12.20",
+      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> preprint released on <em>bioRxiv</em> (corresponding author): <a href=\"https://doi.org/10.64898/2026.12.20.775671\" target=\"_blank\" rel=\"noopener noreferrer\">Paper</a> · <a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">Data</a>.",
+      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> 预印本发布于 <em>bioRxiv</em>（通讯作者）：<a href=\"https://doi.org/10.64898/2026.12.20.775671\" target=\"_blank\" rel=\"noopener noreferrer\">论文</a> · <a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">代码</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">文档</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">数据</a>。"
+    },
     {
       "date": "12.17",
       "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> published in <em>Computer Networks</em> — synchronization-aware path exposure control for distributed training.",
       "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-quietpath\">QuietPath</a> 正式发表于 <em>Computer Networks</em> —— 面向分布式训练的同步感知路径暴露控制。"
-    },
-    {
-      "date": "12.04",
-      "html_en": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> code, six tutorials and supporting datasets are now public: <a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">Code</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">Docs</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">Data</a>.",
-      "html_zh": "<a class=\"yp-news-jump\" href=\"#yp-paper-coprojnet\">CoProjNet</a> 代码、六份教程与配套数据已公开：<a href=\"https://github.com/yihe-csu/CoProjNet\" target=\"_blank\" rel=\"noopener noreferrer\">代码</a> · <a href=\"https://coprojnet-tutorials.readthedocs.io/en/latest/\" target=\"_blank\" rel=\"noopener noreferrer\">文档</a> · <a href=\"https://doi.org/10.6084/m9.figshare.35214241\" target=\"_blank\" rel=\"noopener noreferrer\">数据</a>。"
     },
     {
       "date": "2026",
@@ -113,6 +113,17 @@
       "links": [
         { "kind": "code", "url": "https://github.com/yihe-csu/CodexHUD" },
         { "kind": "releases", "url": "https://github.com/yihe-csu/CodexHUD/releases" }
+      ]
+    },
+    {
+      "id": "agentnotifier",
+      "name": "AgentNotifier",
+      "label_en": "Mobile alerts",
+      "label_zh": "MOBILE · 移动端推送",
+      "desc_en": "Mobile notifications for Codex and Antigravity progress, completion, approval prompts and quota status.",
+      "desc_zh": "面向 Codex 与 Antigravity 的移动端状态推送，覆盖任务进度、完成提醒、审批确认与额度状态。",
+      "links": [
+        { "kind": "code", "url": "https://github.com/yihe-csu/AgentNotifier" }
       ]
     }
   ]

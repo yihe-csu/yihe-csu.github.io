@@ -204,8 +204,8 @@ def make_bibtex(k, p):
         return ''
     venue = p.get('venue') or ''
     year = p.get('year') or 2026
-    authors_bib = ' and '.join(p['display_authors'])
-    first_surname = p['display_authors'][0].split()[-1].lower()
+    authors_bib = ' and '.join(a.rstrip('*') for a in p['display_authors'])
+    first_surname = p['display_authors'][0].rstrip('*').split()[-1].lower()
     cite_key = f'{first_surname}{year}{k.replace("_", "")}'
     is_conf = any(x in venue for x in ('ICPP', 'IWQoS', 'ISPA'))
     entry_type = 'inproceedings' if is_conf else 'article'
@@ -231,7 +231,16 @@ def make_bibtex(k, p):
 
 
 def authors_html(p):
-    return ', '.join(escape(a).replace('Yi He', '<strong>Yi He</strong>') for a in p['display_authors'])
+    out = []
+    for a in p['display_authors']:
+        is_corr = a.endswith('*')
+        clean = escape(a.rstrip('*'))
+        if clean == 'Yi He':
+            clean = '<strong>Yi He</strong>'
+        if is_corr:
+            clean += '<sup title="Corresponding author">*</sup>'
+        out.append(clean)
+    return ', '.join(out)
 
 
 def render_article(k, lang='en'):
@@ -498,7 +507,7 @@ def build_backdrops():
     specs = {
         'sage':        ('ADVANCED SCIENCE · 2026', 'SAGE · 21 PAGES',           None,                              None),
         'stedge':      ('BIORXIV · 2026',          'STEDGE · 65 PAGES',         None,                              None),
-        'coprojnet':   ('COPROJNET · MANUSCRIPT',  'IN PREPARATION · 105 P.',   None,                              None),
+        'coprojnet':   ('BIORXIV · 2026',          'COPROJNET · PREPRINT',      None,                              None),
         'clb':         ('HCIS · 2024',             'CLB · 18 PAGES',            None,                              None),
         'rlb_icpp':    ('ICPP 2023',               'SALT LAKE CITY · USA',      'activities/icpp2023-banner.webp', '48% center'),
         'rlb_ton':     ('IEEE/ACM TON · 2024',     'RLB · JOURNAL EXTENSION',   None,                              None),

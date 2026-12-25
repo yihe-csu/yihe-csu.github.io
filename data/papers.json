@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-25",
   "papers": [
     {
       "id": "sage",
@@ -56,15 +56,18 @@
       "id": "coprojnet",
       "track": "spatial_omics",
       "family": "CoProjNet",
-      "title": "CoProjNet: Co-projection-aware learning for transcriptome-based neuronal projection prediction",
+      "title": "Inferring multi-target neuronal projection patterns from spatial transcriptomics with CoProjNet",
       "display_authors": [
-        "Yi He et al."
+        "Shuqi Chen",
+        "Yi He*",
+        "Jianxin Wang"
       ],
-      "status": "Preparing for submission",
-      "venue": null,
-      "year": null,
+      "status": "Preprint",
+      "venue": "bioRxiv",
+      "year": 2026,
       "summary_en": "Co-projection-aware learning from gene expression and anatomical position for multi-target neuronal projection prediction.",
       "public_links": {
+        "paper": "https://doi.org/10.64898/2026.12.20.775671",
         "code": "https://github.com/yihe-csu/CoProjNet",
         "docs": "https://coprojnet-tutorials.readthedocs.io/en/latest/",
         "data": "https://doi.org/10.6084/m9.figshare.35214241"
