@@ -2114,6 +2114,9 @@ html.yp-theme-transition #yihe-academic-preview .yp-portrait-frame{
   display:grid;
   gap:10px;
 }
+#yihe-academic-preview .yp-conf-photos[data-count="4"]{
+  grid-template-columns:1.25fr .85fr 1.25fr .85fr;
+}
 #yihe-academic-preview .yp-conf-photos[data-count="3"]{
   grid-template-columns:1.38fr .82fr 1.25fr;
 }
@@ -3242,6 +3245,7 @@ html.yp-intro-docking #yihe-academic-preview.is-loaded .yp-research-index{
   #yihe-academic-preview .yp-tl-item{grid-template-columns:1fr;gap:8px}
   #yihe-academic-preview .yp-tl-rail{padding:0;justify-content:flex-start;gap:10px}
   #yihe-academic-preview .yp-tl-dot{order:-1;margin-right:0}
+  #yihe-academic-preview .yp-conf-photos[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
   #yihe-academic-preview .yp-conf-photos[data-count="3"],
   #yihe-academic-preview .yp-conf-photos[data-count="2"],
   #yihe-academic-preview .yp-conf-photos[data-count="1"]{grid-template-columns:1fr}

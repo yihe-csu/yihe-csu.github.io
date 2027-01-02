@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2027-01-02",
   "conferences": [
     {
       "id": "ispa2026",
@@ -22,7 +22,48 @@
       "banner": "activities/ispa2026-banner.webp",
       "banner_alt_en": "ISPA 2026 banner featuring Kuala Lumpur Petronas Twin Towers skyline",
       "banner_alt_zh": "ISPA 2026 吉隆坡双子塔全景海报",
-      "photos": []
+      "photos": [
+        {
+          "id": "ispa2026-1",
+          "thumb": "activities/ispa2026-1.webp",
+          "full": "activities/ispa2026-1-full.webp",
+          "pos": "center 48%",
+          "label_en": "ISPA 2026 · Technical session",
+          "label_zh": "ISPA 2026 · 分会场讨论",
+          "caption_en": "Speaking during a technical session at the 24th IEEE ISPA (IEEE AI for Science Congress 2026) in Kuala Lumpur.",
+          "caption_zh": "在马来西亚吉隆坡 IEEE AI for Science Congress 2026（第 24 届 IEEE ISPA）技术分会场发言交流。"
+        },
+        {
+          "id": "ispa2026-2",
+          "thumb": "activities/ispa2026-2.webp",
+          "full": "activities/ispa2026-2-full.webp",
+          "pos": "center 38%",
+          "label_en": "ISPA 2026 · Main venue backdrop",
+          "label_zh": "ISPA 2026 · 主会场背板留影",
+          "caption_en": "At the main backdrop of IEEE AI for Science Congress 2026 (ISPA / BDCloud / SocialCom / SustainCom / SpaCCS) in Kuala Lumpur.",
+          "caption_zh": "在吉隆坡 IEEE AI for Science Congress 2026（ISPA 2026）主会场主题背板前留影。"
+        },
+        {
+          "id": "ispa2026-3",
+          "thumb": "activities/ispa2026-3.webp",
+          "full": "activities/ispa2026-3-full.webp",
+          "pos": "center 32%",
+          "label_en": "ISPA 2026 · Venue lobby & badge",
+          "label_zh": "ISPA 2026 · 迎宾大厅与参会证",
+          "caption_en": "Conference lobby welcome arch and attendee badge at IEEE AI for Science Congress 2026, Malaysia.",
+          "caption_zh": "马来西亚 IEEE AI for Science Congress 2026 会场迎宾大厅与参会代表证留影。"
+        },
+        {
+          "id": "ispa2026-4",
+          "thumb": "activities/ispa2026-4.webp",
+          "full": "activities/ispa2026-4-full.webp",
+          "pos": "center 45%",
+          "label_en": "Kuala Lumpur · Petronas Twin Towers",
+          "label_zh": "吉隆坡 · 双子塔夜景",
+          "caption_en": "Night view of the Petronas Twin Towers in Kuala Lumpur during the ISPA 2026 trip.",
+          "caption_zh": "ISPA 2026 参会期间拍摄的吉隆坡双子塔夜景。"
+        }
+      ]
     },
     {
       "id": "bmdmc2025",
